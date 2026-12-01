@@ -77,12 +77,12 @@ gh attestation verify coldfox-<arquivo> -R vcastw/coldfox
 **No primeiro uso**
 - O ColdFox usa um perfil próprio: não mexe no Firefox instalado nem importa nada sozinho.
   Para trazer favoritos: menu → Favoritos → Gerenciar favoritos → Importar e backup.
-- uBlock Origin, Privacy Badger e Decentraleyes são baixados da loja da Mozilla nos primeiros
-  segundos com internet. Dá para remover qualquer um em Extensões.
+- uBlock Origin, Privacy Badger, Decentraleyes e Bitwarden são baixados da loja da Mozilla nos
+  primeiros segundos com internet. Dá para remover qualquer um em Extensões.
 - São três buscadores: Startpage (padrão), Brave Search e DuckDuckGo; troque em
   Configurações → Pesquisa ou digite `@startpage`, `@brave` ou `@ddg` na barra.
-- O ColdFox não guarda senhas nem cartões: use um gerenciador de senhas à parte (ex.: KeePassXC
-  ou Bitwarden).
+- O ColdFox não guarda senhas nem cartões: o Bitwarden já vem instalado (crie uma conta ou
+  entre na sua); se preferir outro gerenciador, como o KeePassXC, remova-o em Extensões.
 - Alguns sites quebram com as proteções ligadas (vídeo com DRM, sites só em HTTP). Veja
   [Decisões com custo](#decisões-com-custo--leia-antes-de-usar) para o que religar.
 
@@ -183,8 +183,9 @@ Todas são "Recomendadas" pela Mozilla (revisadas a cada versão) e você pode r
 | [uBlock Origin](https://addons.mozilla.org/firefox/addon/ublock-origin/) | Bloqueia anúncios, rastreadores e domínios de malware |
 | [Privacy Badger](https://addons.mozilla.org/firefox/addon/privacy-badger17/) (EFF) | Bloqueia rastreadores pelo comportamento e envia o sinal de "não venda meus dados" (GPC) |
 | [Decentraleyes](https://addons.mozilla.org/firefox/addon/decentraleyes/) | Serve bibliotecas comuns (jQuery, etc.) localmente, sem consultar CDNs de terceiros |
+| [Bitwarden](https://addons.mozilla.org/firefox/addon/bitwarden-password-manager/) | Gerenciador de senhas open-source com criptografia de ponta a ponta, no lugar do gerenciador do Firefox (desligado). Só se conecta aos servidores do Bitwarden depois que você entra numa conta |
 
-No Android, as mesmas três são instaladas na primeira abertura do app (veja [Notas por plataforma](#notas-por-plataforma)).
+No Android, uBlock Origin, Privacy Badger e Decentraleyes são instaladas na primeira abertura do app (veja [Notas por plataforma](#notas-por-plataforma)).
 
 ## Conexões que continuam existindo (e por quê)
 
@@ -211,9 +212,9 @@ localização, estudos (Normandy), contas, push e detecção de portal cativo.
 - **Sem atualizador automático.** O atualizador da Mozilla é removido; você precisa instalar
   cada novo release do ColdFox. Navegador desatualizado é o maior risco de segurança que existe —
   enquanto o projeto não publicar releases a cada ESR, prefira usar só a configuração (abaixo).
-- **Sem gerenciador de senhas nem cartões.** O navegador não guarda credenciais (nada para
-  roubar do perfil), mas você precisa de um gerenciador à parte; sem ele a tentação é repetir
-  senha. A política trava a opção; para religar, remova `PasswordManagerEnabled`,
+- **Sem o gerenciador de senhas e cartões do Firefox.** O navegador não guarda credenciais (nada para
+  roubar do perfil); o Bitwarden vem de fábrica no lugar dele, e o cofre fica com a conta
+  Bitwarden (ou um servidor próprio). A política trava a opção; para religar, remova `PasswordManagerEnabled`,
   `OfferToSaveLogins` e `AutofillCreditCardEnabled` de `policies.json`.
 - **DRM desligado.** Netflix, Spotify etc. não tocam até reativar o DRM nas Configurações.
 - **Sem push em segundo plano.** Notificações de sites só chegam com a aba aberta

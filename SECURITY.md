@@ -18,7 +18,7 @@ build, CI e releases.
 | CI e releases | Actions fixadas por SHA; permissões mínimas (`contents: read`); só o job de release escreve. Assinatura do APK em job separado, sem código de terceiros, no ambiente `release`; release sem a chave do projeto ou com APK em chave de debug é recusado (`release-check` e a conferência com `apksigner verify`). Releases com atestado de procedência (Sigstore), publicados por tag `v*` ou por disparo manual com `release_tag` (nome validado, passado por variável de ambiente); o job de release baixa só os artefatos finais (`coldfox-*`), confere o `.sha256` de cada um antes de renomear (`scripts/release-assets.sh`) e publica o release só depois de enviar todos os arquivos. | `tests/lint.sh` recusa action sem SHA, entrada de disparo interpolada em `run:` e artefato não assinado que case com `coldfox-*`; `tests/lint.sh` também exige que o release dependa de `release-check`; `tests/test-release.sh` confere que pacote adulterado, sem `.sha256` ou release incompleto são recusados. Conferir um download: `gh attestation verify <arquivo> -R vcastw/coldfox`. |
 | Coleta de dados | Telemetria, estudos, relatórios de falha e atribuição de anúncios desligados e travados; código de envio de telemetria e crash reporter fora da compilação. | `tests/check-runtime.py` sobe o navegador e confere cada pref (e trava) e política. |
 | Conexões em segundo plano | Só hosts listados, com motivo, em `tests/allowed-hosts.txt`. | `tests/check-network.py` registra toda conexão de um perfil novo parado por 2 min e falha com host desconhecido. Roda no CI. |
-| Extensões de fábrica | uBlock Origin, Privacy Badger e Decentraleyes da AMO, com assinatura da Mozilla obrigatória; usuário pode removê-las. | `tests/check-extensions.py` confere instaladas, ativas, assinadas e liberadas em janela privativa. |
+| Extensões de fábrica | uBlock Origin, Privacy Badger, Decentraleyes e Bitwarden (gerenciador de senhas, no lugar do do Firefox) da AMO, com assinatura da Mozilla obrigatória; usuário pode removê-las. | `tests/check-extensions.py` confere instaladas, ativas, assinadas e liberadas em janela privativa. |
 | Credenciais no perfil | Gerenciador de senhas e preenchimento de cartões desligados e travados por política: o perfil não guarda senhas nem cartões para um malware ou extensão ler. Os três buscadores (Startpage, Brave Search, DuckDuckGo) só por HTTPS. | `tests/lint.sh` recusa `policies.json` com senhas/cartões ligados, buscador padrão inexistente ou buscador sem HTTPS; `tests/check-runtime.py` confere no navegador que só os três buscadores aparecem e qual é o padrão. |
 | Página Primeiros passos | Página `chrome://` (privilegiada) sem conteúdo externo: CSP só `chrome:`, nenhuma entrada vinda da web; só muda prefs do navegador (proteção, buscador, navegador padrão) quando a pessoa clica. | `tests/lint.sh` confere que todo arquivo de `ui/` está registrado; `tests/check-runtime.py` confere no ColdFox compilado que a página existe e o tema está ativo. |
 | Fixação de certificados | Modo estrito (`security.cert_pinning.enforcement_level = 2`): domínios da Mozilla recusam até CAs instaladas manualmente. | `tests/check-runtime.py` (valor da pref). Comprovado na prática: um proxy que intercepta TLS não consegue se passar por `addons.mozilla.org`. |
@@ -51,8 +51,11 @@ build, CI e releases.
   não há teste automático de runtime (rede, extensões) num aparelho ou emulador. As
   extensões de fábrica são aprovadas sem diálogo só quando o app as pediu e o ID baixado
   confere (`android/DefaultAddons.kt`).
-- **Sem gerenciador de senhas.** Quem não usar um gerenciador à parte tende a repetir senhas.
-- **Android ainda usa só o DuckDuckGo** e guarda senhas: os três buscadores e o fim de
+- **Senhas dependem do Bitwarden.** O cofre fica fora do perfil, na conta Bitwarden (ou num
+  servidor próprio); a extensão lê e preenche campos em todas as páginas, então uma versão
+  maliciosa publicada na AMO afetaria todos. Mitigações: só a AMO, assinatura obrigatória,
+  extensão "Recomendada" (revisada pela Mozilla a cada versão).
+- **Android ainda usa só o DuckDuckGo** e guarda senhas: os três buscadores, o Bitwarden e o fim de
   senhas/cartões valem só no desktop por enquanto.
 - **Proxies corporativos que inspecionam TLS** não conseguem acessar domínios da Mozilla
   (efeito do modo estrito de fixação). Contorno consciente: mudar a pref para `1`.
