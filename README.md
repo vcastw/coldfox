@@ -79,8 +79,8 @@ gh attestation verify coldfox-<arquivo> -R vcastw/coldfox
   Para trazer favoritos: menu → Favoritos → Gerenciar favoritos → Importar e backup.
 - uBlock Origin, Privacy Badger e Decentraleyes são baixados da loja da Mozilla nos primeiros
   segundos com internet. Dá para remover qualquer um em Extensões.
-- São quatro buscadores: Startpage (padrão), SearXNG, Brave Search e DuckDuckGo; troque em
-  Configurações → Pesquisa ou digite `@startpage`, `@searxng`, `@brave` ou `@ddg` na barra.
+- São três buscadores: Startpage (padrão), Brave Search e DuckDuckGo; troque em
+  Configurações → Pesquisa ou digite `@startpage`, `@brave` ou `@ddg` na barra.
 - O ColdFox não guarda senhas nem cartões: use um gerenciador de senhas à parte (ex.: KeePassXC
   ou Bitwarden).
 - Alguns sites quebram com as proteções ligadas (vídeo com DRM, sites só em HTTP). Veja
@@ -119,9 +119,8 @@ ele é um conjunto pequeno e auditável de arquivos aplicado sobre o código-fon
   de push da Mozilla.
 
 **Sem big techs por padrão**
-- Quatro buscadores, todos sem rastreamento: Startpage (padrão; resultados do Google por
-  intermediário, sem repassar quem pesquisa), SearXNG (instância pública
-  `searx.tiekoetter.com`), Brave Search (índice próprio) e DuckDuckGo. Google, Bing, Amazon,
+- Três buscadores, todos sem rastreamento: Startpage (padrão; resultados do Google por
+  intermediário, sem repassar quem pesquisa), Brave Search (índice próprio) e DuckDuckGo. Google, Bing, Amazon,
   eBay, Perplexity e Wikipédia removidos.
 - Gerenciador de senhas e preenchimento de cartões desligados (`PasswordManagerEnabled`,
   `AutofillCreditCardEnabled`).
@@ -206,9 +205,6 @@ localização, estudos (Normandy), contas, push e detecção de portal cativo.
   roubar do perfil), mas você precisa de um gerenciador à parte; sem ele a tentação é repetir
   senha. A política trava a opção; para religar, remova `PasswordManagerEnabled`,
   `OfferToSaveLogins` e `AutofillCreditCardEnabled` de `policies.json`.
-- **SearXNG depende de uma instância pública** (`searx.tiekoetter.com`), mantida por
-  terceiros; ela vê suas pesquisas como qualquer buscador. Troque o endereço em
-  `policies.json` se preferir outra instância ou a sua.
 - **DRM desligado.** Netflix, Spotify etc. não tocam até reativar o DRM nas Configurações.
 - **Sem push em segundo plano.** Notificações de sites só chegam com a aba aberta
   (`dom.push.connection.enabled`).

@@ -24,13 +24,6 @@
           "Alias": "@startpage"
         },
         {
-          "Name": "SearXNG",
-          "Description": "Busca agregada, open-source e orientada à privacidade.",
-          "URLTemplate": "https://searx.tiekoetter.com/search?q={searchTerms}",
-          "Method": "GET",
-          "Alias": "@searxng"
-        },
-        {
           "Name": "Brave Search",
           "Description": "Resultados de um índice independente.",
           "URLTemplate": "https://search.brave.com/search?q={searchTerms}",

@@ -5,7 +5,7 @@ configuração aplicada e confere, via Marionette, que:
   * toda pref de settings/coldfox.js tem o valor esperado (e está travada, se `locked`);
   * as políticas de policies.json estão ativas e foram aceitas sem erro;
   * os buscadores visíveis são exatamente os de SearchEngines.Add + DuckDuckGo, com o
-    padrão de SearchEngines.Default (só quatro opções, sem Google, Bing etc.).
+    padrão de SearchEngines.Default (só três opções, sem Google, Bing etc.).
 
 Uso: tests/check-runtime.py /caminho/para/firefox   (o executável)
 """
