@@ -26,7 +26,12 @@ log "Empacotando"
 if [ "$TARGET" = android ]; then
   # APK assinado com a chave de debug local; para distribuir, reassine com a sua chave
   # (veja "Android" no README).
-  ./mach gradle fenix:assembleRelease
+  # Memória: o Gradle da Mozilla usa -Xmx7g e o Kotlin abre outra JVM do mesmo tamanho;
+  # com R8 e lint em paralelo isso passa dos 16 GB do runner e ele "perde a comunicação"
+  # (releases v0.2 em 2026-12-01). Para o daemon do GeckoView, compila o Kotlin dentro do
+  # próprio Gradle (uma JVM só) e limita a 2 tarefas em paralelo. Só fica mais lento.
+  ./mach gradle --stop
+  ./mach gradle --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process fenix:assembleRelease
 else
   # No Windows, além do .zip, gera o instalador em dist/<pacote>.installer.exe.
   ./mach package

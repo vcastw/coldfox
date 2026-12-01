@@ -154,6 +154,12 @@ if grep -nE 'name: coldfox-.*unsigned' .github/workflows/build.yml; then
   echo "ERRO: artefato não assinado com nome que casa com coldfox-*"; exit 1
 fi
 
+# Android: o Fenix com duas JVMs de 7 GB estoura a memória do runner ("lost communication").
+if ! grep -q 'gradle --stop' scripts/build.sh \
+  || ! grep -q 'max-workers=2 -Pkotlin.compiler.execution.strategy=in-process fenix:assembleRelease' scripts/build.sh; then
+  echo "ERRO: o build do Fenix precisa parar o daemon e rodar com --max-workers=2 e Kotlin in-process"; exit 1
+fi
+
 # Release sem a chave do Android não sai (falha fechado), e o job de release depende disso.
 grep -q 'needs: \[release-check, ' .github/workflows/build.yml \
   || { echo "ERRO: o job de release precisa depender de release-check"; exit 1; }
