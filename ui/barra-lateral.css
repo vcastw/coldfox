@@ -1,0 +1,12 @@
+/* ColdFox: a área de botões no pé da barra lateral vira uma doca (variáveis do tema
+   ColdFox; sem o tema, os valores padrão deixam tudo como no Firefox). */
+#sidebar-tools-and-extensions-splitter {
+  display: var(--coldfox-dock-splitter-display, block);
+}
+.buttons-wrapper {
+  margin: var(--coldfox-dock-margin, 0);
+  padding: var(--coldfox-dock-padding, 0);
+  border: var(--coldfox-dock-border, none);
+  border-radius: var(--coldfox-dock-radius, 0);
+  background: var(--coldfox-dock-background, none);
+}

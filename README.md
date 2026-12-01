@@ -104,6 +104,7 @@ ele é um conjunto pequeno e auditável de arquivos aplicado sobre o código-fon
 | `settings/coldfox.js` | Prefs padrão/travadas, cada uma com o motivo |
 | `settings/policies.json` | Políticas do desktop (buscador, extensões de fábrica, IA, mensagens) |
 | `branding/` | Nome e logo (`logo.png`, do canvas de design "Coldfox: Software"); ícones, wordmarks, janela "Sobre" e imagens do instalador são gerados dele por `tools/gen-branding.py`, com a paleta ColdFox |
+| `ui/` | Tema ColdFox, CSS da barra lateral e das páginas internas e a página Primeiros passos; copiados para o código-fonte por `scripts/prepare.sh` |
 | `patches/` | Alterações no código-fonte (último recurso) |
 | `scripts/` | Baixar fonte, preparar, compilar, empacotar |
 | `tests/` | Lint estático e teste de runtime num navegador real |
@@ -135,11 +136,17 @@ ele é um conjunto pequeno e auditável de arquivos aplicado sobre o código-fon
   recomendações ou IA embutida (chatbot, link preview, grupos de abas "inteligentes"); sem a
   janela de Termos de Uso e coleta de dados da Mozilla na primeira abertura.
 - Interface compacta, sem barra de favoritos por padrão.
-- Visual do canvas de design "Coldfox: Software": abas na lateral e o tema escuro ColdFox
-  (base neutra #1A1A1A com os azuis de gelo da logo no foco, na aba selecionada e nos
-  realces), embutido como os temas da Mozilla (`patches/0004`). Troque em Extensões e temas;
-  as abas voltam para cima em Configurações → Geral → Layout de abas.
-
+- Visual do canvas de design "Coldfox: Software" (arquivos em `ui/`):
+  - abas na lateral, com as fixadas em blocos no topo e uma doca de botões no pé
+    (histórico, favoritos e configurações da barra);
+  - tema escuro ColdFox: base neutra #1A1A1A com os azuis de gelo da logo no foco, na aba
+    selecionada e nos realces; abas e campos com cantos de 10 px e a página num cartão com
+    cantos de 14 px. Embutido como os temas da Mozilla (`patches/0004`); troque em Extensões
+    e temas para voltar ao visual do Firefox;
+  - Configurações, Extensões e Downloads com a mesma paleta no modo escuro;
+  - página **Primeiros passos** na primeira abertura: importar favoritos e histórico, definir
+    como navegador padrão, nível de proteção e buscador (`patches/0005`).
+  As abas voltam para cima em Configurações → Geral → Layout de abas.
 **Segurança**
 - Modo somente-HTTPS, Proteção contra Rastreamento no modo rigoroso, proteção contra
   fingerprinting, Global Privacy Control, WebRTC sem vazamento de IP local, punycode visível,

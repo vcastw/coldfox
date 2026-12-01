@@ -1,0 +1,21 @@
+Registra a página Primeiros passos do ColdFox (chrome://browser/content/coldfox/).
+
+Os arquivos vêm de ui/primeiros-passos/ e são copiados para
+browser/base/content/coldfox/ por scripts/prepare.sh, que também aponta a
+política OverrideFirstRunPage para ela (só na compilação: quem usa só a
+configuração num Firefox oficial não tem a página).
+
+---
+diff -ruN a/browser/base/jar.mn b/browser/base/jar.mn
+--- a/browser/base/jar.mn
++++ b/browser/base/jar.mn
+@@ -8,6 +8,9 @@
+ *       content/browser/aboutDialog.xhtml                    (content/aboutDialog.xhtml)
+         content/browser/aboutDialog.js                (content/aboutDialog.js)
+         content/browser/aboutDialog.css               (content/aboutDialog.css)
++        content/browser/coldfox/primeiros-passos.html (content/coldfox/primeiros-passos.html)
++        content/browser/coldfox/primeiros-passos.css  (content/coldfox/primeiros-passos.css)
++        content/browser/coldfox/primeiros-passos.js   (content/coldfox/primeiros-passos.js)
+         content/browser/aboutRestartRequired.js       (content/aboutRestartRequired.js)
+         content/browser/aboutRestartRequired.xhtml    (content/aboutRestartRequired.xhtml)
+         content/browser/aboutRobots.xhtml             (content/aboutRobots.xhtml)

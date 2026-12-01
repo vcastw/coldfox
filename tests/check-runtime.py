@@ -144,7 +144,13 @@ const {SearchService} = ChromeUtils.importESModule("moz-src:///toolkit/component
     theme = await AddonManager.getAddonByID(THEME_ID);
     if (!theme?.isActive) await new Promise(r => setTimeout(r, 500));
   }
-  done({names, def, vendor: Services.appinfo.vendor, themeActive: !!theme?.isActive});
+  // Página de primeira abertura (ui/primeiros-passos, patches/0005), registrada no jar.mn.
+  let welcome = null;
+  if (coldfox) {
+    welcome = await fetch("chrome://browser/content/coldfox/primeiros-passos.html")
+      .then(r => r.ok, () => false);
+  }
+  done({names, def, vendor: Services.appinfo.vendor, themeActive: !!theme?.isActive, welcome});
 })().catch(e => done({error: String(e)}));
 """
 
@@ -202,6 +208,8 @@ def main():
             failures.append(f'buscadores: esperado {sorted(want)}, obtido {sorted(search["names"])}')
         if search["vendor"] == "ColdFox" and not search["themeActive"]:
             failures.append(f"tema {THEME_ID} não está ativo")
+        if search["vendor"] == "ColdFox" and not search["welcome"]:
+            failures.append("página Primeiros passos ausente")
         if search["def"] != engines["Default"]:
             failures.append(f'buscador padrão: esperado {engines["Default"]!r}, obtido {search["def"]!r}')
 

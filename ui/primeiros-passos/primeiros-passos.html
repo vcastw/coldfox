@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- ColdFox: página de primeira abertura (canvas de design "Coldfox: Software", Primeiros passos).
+     Página chrome:// (privilegiada): só muda prefs do próprio navegador quando a pessoa clica. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src chrome:; img-src chrome: resource:; object-src 'none'">
+  <meta name="viewport" content="width=device-width">
+  <title>Primeiros passos</title>
+  <link rel="icon" href="chrome://branding/content/icon32.png">
+  <link rel="stylesheet" href="chrome://browser/content/coldfox/primeiros-passos.css">
+  <script src="chrome://browser/content/coldfox/primeiros-passos.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="chrome://branding/content/about-logo.png" alt="" width="64" height="64">
+      <div>
+        <h1>Vamos deixar o ColdFox com a sua cara</h1>
+        <p class="sub">Quatro passos rápidos. Todos podem ser pulados.</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="p1">
+      <div class="head"><span class="num" aria-hidden="true">1</span><span><span class="t" id="p1">Traga seus dados</span><span class="d">Favoritos e histórico do navegador que você usa hoje</span></span></div>
+      <div class="row"><button id="importar" class="primary">Importar…</button><span class="status" id="importar-status" role="status"></span></div>
+    </section>
+
+    <section aria-labelledby="p2">
+      <div class="head"><span class="num" aria-hidden="true">2</span><span><span class="t" id="p2">Use o ColdFox como navegador padrão</span><span class="d">Links de outros aplicativos passam a abrir aqui</span></span></div>
+      <div class="row"><button id="padrao">Definir como padrão</button><span class="status" id="padrao-status" role="status"></span></div>
+    </section>
+
+    <section aria-labelledby="p3">
+      <div class="head"><span class="num" aria-hidden="true">3</span><span><span class="t" id="p3">Escolha o nível de proteção</span><span class="d">Dá para mudar depois nas configurações</span></span></div>
+      <div class="opts" role="radiogroup" aria-labelledby="p3">
+        <label><input type="radio" name="protecao" value="standard">Padrão — bloqueia rastreadores sem quebrar sites</label>
+        <label><input type="radio" name="protecao" value="strict">Rigorosa — bloqueia mais, alguns sites podem falhar</label>
+      </div>
+    </section>
+
+    <section aria-labelledby="p4">
+      <div class="head"><span class="num" aria-hidden="true">4</span><span><span class="t" id="p4">Escolha seu mecanismo de busca padrão</span><span class="d">Dá para alternar a qualquer momento</span></span></div>
+      <div class="opts" role="radiogroup" aria-labelledby="p4" id="buscadores">
+        <label><input type="radio" name="busca" value="Startpage"><span><span class="t">Startpage <span class="tag">Padrão</span></span><span class="d">Pesquisas privadas com resultados de alta relevância.</span></span></label>
+        <label><input type="radio" name="busca" value="Brave Search"><span><span class="t">Brave Search</span><span class="d">Resultados de um índice independente.</span></span></label>
+        <label><input type="radio" name="busca" value="DuckDuckGo"><span><span class="t">DuckDuckGo</span><span class="d">Pesquisas sem rastreamento e sem perfil de quem pesquisa.</span></span></label>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a href="about:home" class="button primary" id="comecar">Começar a navegar</a>
+      <a href="about:home" class="button">Pular por enquanto</a>
+    </div>
+  </main>
+</body>
+</html>

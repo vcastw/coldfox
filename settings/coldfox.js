@@ -259,5 +259,8 @@ pref("nimbus.rollouts.enabled", false);
 // O tema escuro da paleta vem de patches/0004 (tema embutido, ativo por padrão).
 pref("sidebar.revamp", true);
 pref("sidebar.verticalTabs", true);
+// Botões no pé da barra lateral (a doca do canvas): só histórico e favoritos, sem o
+// chatbot de IA, abas de outros dispositivos e lista de abas.
+pref("sidebar.main.tools", "history,bookmarks");
 // Cartão "Arraste abas importantes para cá" no topo das abas (propaganda de recurso)
 pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);

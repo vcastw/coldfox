@@ -1,0 +1,69 @@
+{
+  "manifest_version": 2,
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "coldfox-dark@coldfox.browser"
+    }
+  },
+  "name": "ColdFox",
+  "description": "Base escura neutra com os azuis de gelo da logo.",
+  "author": "ColdFox",
+  "version": "1.0.0",
+  "icons": {
+    "32": "icon.svg"
+  },
+  "theme": {
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    },
+    "colors": {
+      "frame": "#1A1A1A",
+      "frame_inactive": "#1A1A1A",
+      "tab_background_text": "#F2F2F2",
+      "tab_selected": "#1B2C3D",
+      "tab_text": "#C3E0FA",
+      "tab_line": "transparent",
+      "tab_loading": "#88C3F7",
+      "tab_background_separator": "#333333",
+      "toolbar": "#1A1A1A",
+      "toolbar_text": "#F2F2F2",
+      "icons": "#ABABAB",
+      "icons_attention": "#88C3F7",
+      "button_background_hover": "rgba(255, 255, 255, .07)",
+      "button_background_active": "rgba(255, 255, 255, .12)",
+      "toolbar_top_separator": "transparent",
+      "toolbar_bottom_separator": "transparent",
+      "toolbar_vertical_separator": "#333333",
+      "toolbar_field": "#2C2C2C",
+      "toolbar_field_text": "#F2F2F2",
+      "toolbar_field_border": "transparent",
+      "toolbar_field_focus": "#2C2C2C",
+      "toolbar_field_text_focus": "#F2F2F2",
+      "toolbar_field_border_focus": "#88C3F7",
+      "toolbar_field_highlight": "#1B2C3D",
+      "toolbar_field_highlight_text": "#F2F2F2",
+      "bookmark_text": "#F2F2F2",
+      "popup": "#222222",
+      "popup_text": "#F2F2F2",
+      "popup_border": "#333333",
+      "popup_highlight": "#1B2C3D",
+      "popup_highlight_text": "#F2F2F2",
+      "sidebar": "#1A1A1A",
+      "sidebar_text": "#F2F2F2",
+      "sidebar_border": "#333333",
+      "sidebar_highlight": "#1B2C3D",
+      "sidebar_highlight_text": "#F2F2F2",
+      "ntp_background": "#222222",
+      "ntp_card_background": "#2C2C2C",
+      "ntp_text": "#F2F2F2",
+      "focus_outline": "#88C3F7"
+    }
+  },
+  "theme_experiment": {
+    "colors": {
+      "focus_outline": "--focus-outline-color"
+    },
+    "stylesheet": "coldfox.css"
+  }
+}

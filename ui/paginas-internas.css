@@ -1,0 +1,27 @@
+/* ColdFox: paleta do canvas de design "Coldfox: Software" nas páginas internas
+   (Configurações, Extensões, Downloads...) no modo escuro. */
+@media (prefers-color-scheme: dark) and (not (forced-colors)) {
+  :root {
+    --background-color-canvas: #222222;
+    --background-color-box: #2C2C2C;
+    --border-color: #333333;
+    --border-color-deemphasized: #333333;
+    --text-color: #F2F2F2;
+    --text-color-deemphasized: #ABABAB;
+    --color-accent-primary: #88C3F7;
+    --color-accent-primary-hover: #A2CFF8;
+    --color-accent-primary-active: #C3E0FA;
+    --color-accent-primary-selected: #1B2C3D;
+    --text-color-accent-primary-selected: #C3E0FA;
+    --button-text-color-primary: #0B2136;
+    --button-text-color-primary-hover: #0B2136;
+    --button-text-color-primary-active: #0B2136;
+    --link-color: #88C3F7;
+    --link-color-hover: #A2CFF8;
+    --link-color-active: #C3E0FA;
+    --focus-outline-color: #88C3F7;
+    --button-border-radius: 10px;
+    --border-radius-medium: 10px;
+    --border-radius-large: 14px;
+  }
+}

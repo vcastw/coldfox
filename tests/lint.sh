@@ -69,13 +69,13 @@ if ! grep -q 'data:image/png;base64,' branding/content/about-logo.svg \
   echo "branding desatualizado: rode tools/gen-branding.py"; exit 1
 fi
 
-echo "== patches/0004: manifesto do tema ColdFox"
-# Chave de cor desconhecida é ignorada em silêncio pelo Firefox; JSON quebrado derruba o tema.
+echo "== ui/: tema ColdFox e Primeiros passos"
+# Chave de cor desconhecida é ignorada em silêncio pelo Firefox; JSON quebrado derruba o tema;
+# arquivo não registrado no jar.mn não entra no navegador.
 python3 - <<'PY'
 import json, re, sys
-patch = open("patches/0004-tema-coldfox.patch").read()
-body = patch.split("+++ b/browser/themes/addons/coldfox/manifest.json", 1)[1].split("\ndiff ", 1)[0]
-m = json.loads("\n".join(l[1:] for l in body.splitlines() if l.startswith("+")))
+from pathlib import Path
+m = json.loads(Path("ui/tema/manifest.json").read_text())
 ok = set("""bookmark_text button_background_active button_background_hover icons icons_attention
 frame frame_inactive ntp_background ntp_card_background ntp_text popup popup_border
 popup_highlight popup_highlight_text popup_text sidebar sidebar_border sidebar_highlight
@@ -85,10 +85,23 @@ toolbar_field_border toolbar_field_border_focus toolbar_field_focus toolbar_fiel
 toolbar_field_highlight_text toolbar_field_separator toolbar_field_text toolbar_field_text_focus
 toolbar_text toolbar_top_separator toolbar_vertical_separator""".split())
 ok |= set(m.get("theme_experiment", {}).get("colors", {}))
-bad = sorted(set(m["theme"]["colors"]) - ok)
+erros = [f"cor desconhecida: {k}" for k in sorted(set(m["theme"]["colors"]) - ok)]
 tid = m["browser_specific_settings"]["gecko"]["id"]
-if bad or f'"extensions.activeThemeID", "{tid}"' not in patch or f'"{tid}",' not in patch:
-    sys.exit(f"tema inválido: chaves {bad} ou id {tid} não registrado/ativado no patch")
+p4 = Path("patches/0004-tema-coldfox.patch").read_text()
+p5 = Path("patches/0005-primeiros-passos.patch").read_text()
+if f'"extensions.activeThemeID", "{tid}"' not in p4 or f'"{tid}",' not in p4:
+    erros.append(f"id {tid} não registrado/ativado em patches/0004")
+for f in sorted(Path("ui/tema").iterdir()):
+    if f"(coldfox/{f.name})" not in p4:
+        erros.append(f"ui/tema/{f.name} fora do jar.mn (patches/0004)")
+for f in sorted(Path("ui/primeiros-passos").iterdir()):
+    if f"(content/coldfox/{f.name})" not in p5:
+        erros.append(f"ui/primeiros-passos/{f.name} fora do jar.mn (patches/0005)")
+css = m.get("theme_experiment", {}).get("stylesheet")
+if not css or not Path("ui/tema", css).is_file():
+    erros.append("theme_experiment.stylesheet ausente")
+if erros:
+    sys.exit("\n".join(erros))
 PY
 
 echo "== mozconfig: sintaxe shell"
