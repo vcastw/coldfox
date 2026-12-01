@@ -246,3 +246,11 @@ pref("browser.contentblocking.report.lockwise.enabled", false);
 
 // Mudanças de configuração empurradas remotamente pela Mozilla (Nimbus)
 pref("nimbus.rollouts.enabled", false);
+
+// ===========================================================================
+// 8. INTERFACE (canvas de design "Coldfox: Software")
+// ===========================================================================
+// Abas na lateral, como no canvas: a barra de cima fica só com endereço e botões.
+// O tema escuro da paleta vem de patches/0004 (tema embutido, ativo por padrão).
+pref("sidebar.revamp", true);
+pref("sidebar.verticalTabs", true);

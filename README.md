@@ -135,6 +135,10 @@ ele é um conjunto pequeno e auditável de arquivos aplicado sobre o código-fon
 - Página inicial e nova aba em branco; sem conteúdo patrocinado, promoções, onboarding,
   recomendações ou IA embutida (chatbot, link preview, grupos de abas "inteligentes").
 - Interface compacta, sem barra de favoritos por padrão.
+- Visual do canvas de design "Coldfox: Software": abas na lateral e o tema escuro ColdFox
+  (base neutra #1A1A1A com os azuis de gelo da logo no foco, na aba selecionada e nos
+  realces), embutido como os temas da Mozilla (`patches/0004`). Troque em Extensões e temas;
+  as abas voltam para cima em Configurações → Geral → Layout de abas.
 
 **Segurança**
 - Modo somente-HTTPS, Proteção contra Rastreamento no modo rigoroso, proteção contra

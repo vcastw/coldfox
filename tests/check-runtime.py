@@ -124,7 +124,7 @@ return {
 # A política SearchEngines é aplicada depois que o serviço de busca inicia: espera até 30 s.
 SEARCH_SCRIPT = """
 const done = arguments[arguments.length - 1];
-const [expectedDefault] = arguments;
+const [expectedDefault, THEME_ID] = arguments;
 (async () => {
   await Services.search.init();
   let names = [], def = null;
@@ -134,9 +134,19 @@ const [expectedDefault] = arguments;
     if (def === expectedDefault) break;
     await new Promise(r => setTimeout(r, 500));
   }
-  done({names, def});
+  const {AddonManager} = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+  let theme = null;
+  // No Firefox oficial (testado no CI com a configuração do ColdFox) o tema não existe.
+  const coldfox = Services.appinfo.vendor === "ColdFox";
+  for (let i = 0; coldfox && i < 60 && !theme?.isActive; i++) {
+    theme = await AddonManager.getAddonByID(THEME_ID);
+    if (!theme?.isActive) await new Promise(r => setTimeout(r, 500));
+  }
+  done({names, def, vendor: Services.appinfo.vendor, themeActive: !!theme?.isActive});
 })().catch(e => done({error: String(e)}));
 """
+
+THEME_ID = "coldfox-dark@coldfox.browser"  # patches/0004-tema-coldfox.patch
 
 # Além dos adicionados pela política, só este buscador embutido do Firefox fica.
 BUILTIN_SEARCH = {"DuckDuckGo"}
@@ -162,7 +172,7 @@ def main():
             engines = policies["SearchEngines"]
             m.send("WebDriver:SetTimeouts", {"script": 60000})
             search = m.send("WebDriver:ExecuteAsyncScript", {
-                "script": SEARCH_SCRIPT, "args": [engines["Default"]],
+                "script": SEARCH_SCRIPT, "args": [engines["Default"], THEME_ID],
             })["value"]
         finally:
             stop(proc)
@@ -188,6 +198,8 @@ def main():
         want = {e["Name"] for e in engines["Add"]} | BUILTIN_SEARCH
         if set(search["names"]) != want:
             failures.append(f'buscadores: esperado {sorted(want)}, obtido {sorted(search["names"])}')
+        if search["vendor"] == "ColdFox" and not search["themeActive"]:
+            failures.append(f"tema {THEME_ID} não está ativo")
         if search["def"] != engines["Default"]:
             failures.append(f'buscador padrão: esperado {engines["Default"]!r}, obtido {search["def"]!r}')
 

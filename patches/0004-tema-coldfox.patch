@@ -1,0 +1,135 @@
+Tema ColdFox embutido e ativo por padrão.
+
+Tema escuro com a paleta do canvas de design "Coldfox: Software": base neutra
+(#1A1A1A, #222222, campo #2C2C2C, linha #333333) e os azuis de gelo da logo no
+foco, na aba selecionada e nos realces. Entra como tema embutido (como o
+Alpenglow) porque tema por política precisaria de assinatura da Mozilla; a pref
+extensions.activeThemeID fica aqui, junto do tema, para não apontar para um tema
+que não existe no Firefox oficial (onde os testes de runtime do CI também rodam).
+O usuário troca de tema em Extensões e temas normalmente.
+
+---
+diff -ruN a/browser/app/profile/firefox.js b/browser/app/profile/firefox.js
+--- a/browser/app/profile/firefox.js
++++ b/browser/app/profile/firefox.js
+@@ -1742,6 +1742,8 @@
+ pref("services.sync.prefs.sync.dom.security.https_only_mode_pbm", true);
+ pref("services.sync.prefs.sync.extensions.update.enabled", true);
+ pref("services.sync.prefs.sync.extensions.activeThemeID", true);
++// ColdFox: tema escuro com a paleta da marca (browser/themes/addons/coldfox) por padrão.
++pref("extensions.activeThemeID", "coldfox-dark@coldfox.browser");
+ pref("services.sync.prefs.sync.general.autoScroll", true);
+ // general.autoScroll has a different default on Linux vs elsewhere.
+ pref("services.sync.prefs.sync-seen.general.autoScroll", false);
+diff -ruN a/browser/themes/BuiltInThemeConfig.sys.mjs b/browser/themes/BuiltInThemeConfig.sys.mjs
+--- a/browser/themes/BuiltInThemeConfig.sys.mjs
++++ b/browser/themes/BuiltInThemeConfig.sys.mjs
+@@ -40,6 +40,13 @@
+     },
+   ],
+   [
++    "coldfox-dark@coldfox.browser",
++    {
++      version: "1.0.0",
++      path: "resource://builtin-themes/coldfox/",
++    },
++  ],
++  [
+     "firefox-alpenglow@mozilla.org",
+     {
+       version: "1.5.3",
+diff -ruN a/browser/themes/addons/coldfox/icon.svg b/browser/themes/addons/coldfox/icon.svg
+--- a/browser/themes/addons/coldfox/icon.svg
++++ b/browser/themes/addons/coldfox/icon.svg
+@@ -0,0 +1,4 @@
++<svg width="62" height="62" viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
++  <circle cx="31" cy="31" r="31" fill="#1A1A1A"/>
++  <circle cx="31" cy="31" r="15" fill="#88C3F7"/>
++</svg>
+diff -ruN a/browser/themes/addons/coldfox/manifest.json b/browser/themes/addons/coldfox/manifest.json
+--- a/browser/themes/addons/coldfox/manifest.json
++++ b/browser/themes/addons/coldfox/manifest.json
+@@ -0,0 +1,70 @@
++{
++  "manifest_version": 2,
++
++  "browser_specific_settings": {
++    "gecko": {
++      "id": "coldfox-dark@coldfox.browser"
++    }
++  },
++
++  "name": "ColdFox",
++  "description": "Base escura neutra com os azuis de gelo da logo.",
++  "author": "ColdFox",
++  "version": "1.0.0",
++  "icons": { "32": "icon.svg" },
++
++  "theme": {
++    "properties": {
++      "color_scheme": "dark",
++      "content_color_scheme": "dark"
++    },
++    "colors": {
++      "frame": "#1A1A1A",
++      "frame_inactive": "#1A1A1A",
++      "tab_background_text": "#F2F2F2",
++      "tab_selected": "#1B2C3D",
++      "tab_text": "#C3E0FA",
++      "tab_line": "transparent",
++      "tab_loading": "#88C3F7",
++      "tab_background_separator": "#333333",
++      "toolbar": "#1A1A1A",
++      "toolbar_text": "#F2F2F2",
++      "icons": "#ABABAB",
++      "icons_attention": "#88C3F7",
++      "button_background_hover": "rgba(255, 255, 255, .07)",
++      "button_background_active": "rgba(255, 255, 255, .12)",
++      "toolbar_top_separator": "transparent",
++      "toolbar_bottom_separator": "transparent",
++      "toolbar_vertical_separator": "#333333",
++      "toolbar_field": "#2C2C2C",
++      "toolbar_field_text": "#F2F2F2",
++      "toolbar_field_border": "transparent",
++      "toolbar_field_focus": "#2C2C2C",
++      "toolbar_field_text_focus": "#F2F2F2",
++      "toolbar_field_border_focus": "#88C3F7",
++      "toolbar_field_highlight": "#1B2C3D",
++      "toolbar_field_highlight_text": "#F2F2F2",
++      "bookmark_text": "#F2F2F2",
++      "popup": "#222222",
++      "popup_text": "#F2F2F2",
++      "popup_border": "#333333",
++      "popup_highlight": "#1B2C3D",
++      "popup_highlight_text": "#F2F2F2",
++      "sidebar": "#1A1A1A",
++      "sidebar_text": "#F2F2F2",
++      "sidebar_border": "#333333",
++      "sidebar_highlight": "#1B2C3D",
++      "sidebar_highlight_text": "#F2F2F2",
++      "ntp_background": "#222222",
++      "ntp_card_background": "#2C2C2C",
++      "ntp_text": "#F2F2F2",
++      "focus_outline": "#88C3F7"
++    }
++  },
++
++  "theme_experiment": {
++    "colors": {
++      "focus_outline": "--focus-outline-color"
++    }
++  }
++}
+diff -ruN a/browser/themes/addons/jar.mn b/browser/themes/addons/jar.mn
+--- a/browser/themes/addons/jar.mn
++++ b/browser/themes/addons/jar.mn
+@@ -8,6 +8,9 @@
+   content/builtin-themes/alpenglow                 (alpenglow/*.svg)
+   content/builtin-themes/alpenglow/manifest.json   (alpenglow/manifest.json)
+ 
++  content/builtin-themes/coldfox/icon.svg         (coldfox/icon.svg)
++  content/builtin-themes/coldfox/manifest.json    (coldfox/manifest.json)
++
+   content/builtin-themes/dark/preview.svg          (dark/preview.svg)
+   content/builtin-themes/dark/icon.svg             (dark/icon.svg)
+   content/builtin-themes/dark/manifest.json        (dark/manifest.json)

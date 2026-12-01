@@ -66,6 +66,28 @@ grep -q 'data:image/png;base64,' branding/content/about-logo.svg \
   && [ -f branding/android/res/drawable-nodpi/ic_coldfox_foreground.webp ] \
   || { echo "branding desatualizado: rode tools/gen-branding.py"; exit 1; }
 
+echo "== patches/0004: manifesto do tema ColdFox"
+# Chave de cor desconhecida é ignorada em silêncio pelo Firefox; JSON quebrado derruba o tema.
+python3 - <<'PY'
+import json, re, sys
+patch = open("patches/0004-tema-coldfox.patch").read()
+body = patch.split("+++ b/browser/themes/addons/coldfox/manifest.json", 1)[1].split("\ndiff ", 1)[0]
+m = json.loads("\n".join(l[1:] for l in body.splitlines() if l.startswith("+")))
+ok = set("""bookmark_text button_background_active button_background_hover icons icons_attention
+frame frame_inactive ntp_background ntp_card_background ntp_text popup popup_border
+popup_highlight popup_highlight_text popup_text sidebar sidebar_border sidebar_highlight
+sidebar_highlight_text sidebar_text tab_background_separator tab_background_text tab_line
+tab_loading tab_selected tab_text toolbar toolbar_bottom_separator toolbar_field
+toolbar_field_border toolbar_field_border_focus toolbar_field_focus toolbar_field_highlight
+toolbar_field_highlight_text toolbar_field_separator toolbar_field_text toolbar_field_text_focus
+toolbar_text toolbar_top_separator toolbar_vertical_separator""".split())
+ok |= set(m.get("theme_experiment", {}).get("colors", {}))
+bad = sorted(set(m["theme"]["colors"]) - ok)
+tid = m["browser_specific_settings"]["gecko"]["id"]
+if bad or f'"extensions.activeThemeID", "{tid}"' not in patch or f'"{tid}",' not in patch:
+    sys.exit(f"tema inválido: chaves {bad} ou id {tid} não registrado/ativado no patch")
+PY
+
 echo "== mozconfig: sintaxe shell"
 bash -n mozconfig
 
