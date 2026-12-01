@@ -133,7 +133,7 @@ ele é um conjunto pequeno e auditável de arquivos aplicado sobre o código-fon
 
 **Minimalista**
 - Página inicial e nova aba só com a logo e a busca, como no canvas; sem atalhos, notícias,
-  clima, conteúdo patrocinado, promoções, onboarding,
+  clima, conteúdo patrocinado, promoções, onboarding da Mozilla,
   recomendações ou IA embutida (chatbot, link preview, grupos de abas "inteligentes"); sem a
   janela de Termos de Uso e coleta de dados da Mozilla na primeira abertura.
 - Interface compacta, sem barra de favoritos por padrão.
