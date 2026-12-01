@@ -142,8 +142,9 @@ ele é um conjunto pequeno e auditável de arquivos aplicado sobre o código-fon
     (histórico, favoritos e configurações da barra);
   - tema escuro ColdFox: base neutra #1A1A1A com os azuis de gelo da logo no foco, na aba
     selecionada e nos realces; abas e campos com cantos de 10 px e a página num cartão com
-    cantos de 14 px. Embutido como os temas da Mozilla (`patches/0004`); troque em Extensões
-    e temas para voltar ao visual do Firefox;
+    cantos de 14 px. Embutido como os temas da Mozilla (`patches/0004`) e ligado uma vez, no
+    primeiro início do perfil; troque em Extensões e temas para voltar ao visual do Firefox
+    (a escolha é mantida);
   - Configurações, Extensões e Downloads com a mesma paleta no modo escuro;
   - página **Primeiros passos** na primeira abertura: importar favoritos e histórico, definir
     como navegador padrão, nível de proteção e buscador (`patches/0005`).

@@ -1,27 +1,19 @@
-Registra o tema ColdFox como tema embutido e o deixa ativo por padrão.
+Registra o tema ColdFox como tema embutido e o ativa no primeiro início do perfil.
 
 Os arquivos do tema (manifesto, ícone e coldfox.css) vêm de ui/tema/ e são
 copiados para browser/themes/addons/coldfox/ por scripts/prepare.sh; aqui só
-entram o registro (jar.mn, BuiltInThemeConfig) e a pref extensions.activeThemeID.
+entram o registro (jar.mn, BuiltInThemeConfig) e a ativação (BuiltInThemes).
 Entra como tema embutido (como o Alpenglow) porque tema por política precisaria
 de assinatura da Mozilla, e só um tema embutido pode carregar a folha de estilo
-da interface (theme_experiment.stylesheet). A pref fica aqui, junto do tema, para
-não apontar para um tema que não existe no Firefox oficial (onde os testes de
-runtime do CI também rodam). O usuário troca de tema em Extensões e temas.
+da interface (theme_experiment.stylesheet).
+
+Uma pref extensions.activeThemeID padrão não basta: num perfil novo o
+XPIProvider instala e ativa o default-theme e regrava a pref. Por isso
+BuiltInThemes.maybeInstallActiveBuiltInTheme (browser-before-ui-startup) instala
+e liga o tema uma única vez por perfil, marcando coldfox.theme.applied; depois
+disso o usuário troca de tema em Extensões e temas e a escolha é mantida.
 
 ---
-diff -ruN a/browser/app/profile/firefox.js b/browser/app/profile/firefox.js
---- a/browser/app/profile/firefox.js
-+++ b/browser/app/profile/firefox.js
-@@ -1742,6 +1742,8 @@
- pref("services.sync.prefs.sync.dom.security.https_only_mode_pbm", true);
- pref("services.sync.prefs.sync.extensions.update.enabled", true);
- pref("services.sync.prefs.sync.extensions.activeThemeID", true);
-+// ColdFox: tema escuro com a paleta da marca (browser/themes/addons/coldfox) por padrão.
-+pref("extensions.activeThemeID", "coldfox-dark@coldfox.browser");
- pref("services.sync.prefs.sync.general.autoScroll", true);
- // general.autoScroll has a different default on Linux vs elsewhere.
- pref("services.sync.prefs.sync-seen.general.autoScroll", false);
 diff -ruN a/browser/themes/BuiltInThemeConfig.sys.mjs b/browser/themes/BuiltInThemeConfig.sys.mjs
 --- a/browser/themes/BuiltInThemeConfig.sys.mjs
 +++ b/browser/themes/BuiltInThemeConfig.sys.mjs
@@ -53,3 +45,41 @@ diff -ruN a/browser/themes/addons/jar.mn b/browser/themes/addons/jar.mn
    content/builtin-themes/dark/preview.svg          (dark/preview.svg)
    content/builtin-themes/dark/icon.svg             (dark/icon.svg)
    content/builtin-themes/dark/manifest.json        (dark/manifest.json)
+diff -ruN a/browser/themes/BuiltInThemes.sys.mjs b/browser/themes/BuiltInThemes.sys.mjs
+--- a/browser/themes/BuiltInThemes.sys.mjs
++++ b/browser/themes/BuiltInThemes.sys.mjs
+@@ -10,6 +10,8 @@
+ });
+ 
+ const kActiveThemePref = "extensions.activeThemeID";
++const kColdFoxThemeID = "coldfox-dark@coldfox.browser";
++const kColdFoxThemeAppliedPref = "coldfox.theme.applied";
+ 
+ class _BuiltInThemes {
+   /**
+@@ -44,6 +46,25 @@
+     );
+     let activeBuiltInTheme = this.builtInThemeMap.get(activeThemeID);
+ 
++    // ColdFox: num perfil novo o XPIProvider ativa o default-theme e regrava
++    // extensions.activeThemeID, então o tema da casa é ligado aqui, uma vez por
++    // perfil. Depois disso a escolha em Extensões e temas fica com a pessoa.
++    if (!Services.prefs.getBoolPref(kColdFoxThemeAppliedPref, false)) {
++      let theme = this.builtInThemeMap.get(kColdFoxThemeID);
++      lazy.AddonManager.maybeInstallBuiltinAddon(
++        kColdFoxThemeID,
++        theme.version,
++        theme.path
++      )
++        .then(() => lazy.AddonManager.getAddonByID(kColdFoxThemeID))
++        .then(addon => addon.enable())
++        .then(() =>
++          Services.prefs.setBoolPref(kColdFoxThemeAppliedPref, true)
++        )
++        .catch(e => console.error("ColdFox: tema não aplicado", e));
++      return;
++    }
++
+     if (activeBuiltInTheme) {
+       lazy.AddonManager.maybeInstallBuiltinAddon(
+         activeThemeID,

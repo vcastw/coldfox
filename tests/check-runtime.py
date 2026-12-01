@@ -182,7 +182,8 @@ def main():
             m.send("Marionette:SetContext", {"value": "chrome"})
             got = m.send("WebDriver:ExecuteScript", {"script": CHROME_SCRIPT, "args": [prefs]})["value"]
             engines = policies["SearchEngines"]
-            m.send("WebDriver:SetTimeouts", {"script": 60000})
+            # Busca (até 30 s) + tema (até 30 s) + folga.
+            m.send("WebDriver:SetTimeouts", {"script": 90000})
             search = m.send("WebDriver:ExecuteAsyncScript", {
                 "script": SEARCH_SCRIPT, "args": [engines["Default"], THEME_ID],
             })["value"]

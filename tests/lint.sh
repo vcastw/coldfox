@@ -95,8 +95,11 @@ erros = [f"cor desconhecida: {k}" for k in sorted(set(m["theme"]["colors"]) - ok
 tid = m["browser_specific_settings"]["gecko"]["id"]
 p4 = Path("patches/0004-tema-coldfox.patch").read_text()
 p5 = Path("patches/0005-primeiros-passos.patch").read_text()
-if f'"extensions.activeThemeID", "{tid}"' not in p4 or f'"{tid}",' not in p4:
-    erros.append(f"id {tid} não registrado/ativado em patches/0004")
+if f'"{tid}",' not in p4:
+    erros.append(f"id {tid} não registrado em BuiltInThemeConfig (patches/0004)")
+# Só a pref padrão não ativa: num perfil novo o XPIProvider liga o default-theme.
+if f'kColdFoxThemeID = "{tid}"' not in p4 or "addon.enable()" not in p4:
+    erros.append(f"tema {tid} não é ativado no primeiro início (BuiltInThemes, patches/0004)")
 for f in sorted(Path("ui/tema").iterdir()):
     if f"(coldfox/{f.name})" not in p4:
         erros.append(f"ui/tema/{f.name} fora do jar.mn (patches/0004)")
