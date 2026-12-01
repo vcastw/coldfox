@@ -25,6 +25,12 @@ bad="$(grep -vE '^(//.*)?$' settings/coldfox.js \
 dups="$(grep -oE '^pref\("[^"]+"' settings/coldfox.js | cut -d'"' -f2 | sort | uniq -d)"
 [ -z "$dups" ] || { echo "prefs duplicadas:"; echo "$dups"; exit 1; }
 
+echo "== coldfox.js: primeira abertura fica com as políticas"
+# mstone = "ignore" ou welcome_url fixo escondem a página Primeiros passos (patches/0005).
+if grep -qE '^pref\("(browser\.startup\.homepage_override\.mstone|startup\.homepage_welcome_url)",' settings/coldfox.js; then
+  echo "use OverrideFirstRunPage/OverridePostUpdatePage em policies.json"; exit 1
+fi
+
 echo "== patches: cabeçalhos de diff presentes"
 for p in patches/*.patch patches/android/*.patch; do
   [ -e "$p" ] || continue

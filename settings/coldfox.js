@@ -120,9 +120,12 @@ pref("media.gmp-widevinecdm.allow-chromium-update", false);
 // ===========================================================================
 // 4. MINIMALISMO: sem anúncios, promoções, IA embutida ou serviços extras
 // ===========================================================================
-// Página inicial e nova aba em branco (o mais leve possível)
-pref("browser.startup.homepage", "about:blank");
-pref("browser.newtabpage.enabled", false);
+// Página inicial e nova aba só com a logo e a busca, como no canvas de design
+// (atalhos, destaques, notícias, clima e patrocinados desligados; sem pré-carregamento)
+pref("browser.startup.homepage", "about:home");
+pref("browser.newtabpage.enabled", true);
+pref("browser.newtabpage.activity-stream.feeds.topsites", false);
+pref("browser.newtabpage.activity-stream.feeds.section.highlights", false);
 pref("browser.newtabpage.activity-stream.showSponsored", false);
 pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
 pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
@@ -131,8 +134,9 @@ pref("browser.topsites.contile.enabled", false);
 
 // Boas-vindas, "novidades", tour e recomendações
 pref("browser.aboutwelcome.enabled", false);
-pref("browser.startup.homepage_override.mstone", "ignore");
-pref("startup.homepage_welcome_url", "");
+// A página de primeira abertura e a de "novidades" vêm das políticas OverrideFirstRunPage
+// e OverridePostUpdatePage: em branco na configuração, Primeiros passos na compilação.
+// (Não usar homepage_override.mstone = "ignore": ela esconde também a Primeiros passos.)
 pref("startup.homepage_welcome_url.additional", "");
 pref("browser.uitour.enabled", false);
 pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
