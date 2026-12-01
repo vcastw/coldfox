@@ -6,13 +6,61 @@
     }
   },
   "name": "ColdFox",
-  "description": "Base escura neutra com os azuis de gelo da logo.",
+  "description": "Base neutra com os azuis de gelo da logo, clara ou escura conforme o sistema.",
   "author": "ColdFox",
   "version": "1.0.0",
   "icons": {
     "32": "icon.svg"
   },
   "theme": {
+    "properties": {
+      "color_scheme": "light",
+      "content_color_scheme": "light"
+    },
+    "colors": {
+      "frame": "#F5F7FA",
+      "frame_inactive": "#F5F7FA",
+      "tab_background_text": "#1A1A1A",
+      "tab_selected": "#E3F0FC",
+      "tab_text": "#174C86",
+      "tab_line": "transparent",
+      "tab_loading": "#1D5FA8",
+      "tab_background_separator": "#DCE1E7",
+      "toolbar": "#F5F7FA",
+      "toolbar_text": "#1A1A1A",
+      "icons": "#5E6670",
+      "icons_attention": "#1D5FA8",
+      "button_background_hover": "rgba(0, 0, 0, .05)",
+      "button_background_active": "rgba(0, 0, 0, .09)",
+      "toolbar_top_separator": "transparent",
+      "toolbar_bottom_separator": "transparent",
+      "toolbar_vertical_separator": "#DCE1E7",
+      "toolbar_field": "#ECEFF3",
+      "toolbar_field_text": "#1A1A1A",
+      "toolbar_field_border": "transparent",
+      "toolbar_field_focus": "#ECEFF3",
+      "toolbar_field_text_focus": "#1A1A1A",
+      "toolbar_field_border_focus": "#1D5FA8",
+      "toolbar_field_highlight": "#E3F0FC",
+      "toolbar_field_highlight_text": "#1A1A1A",
+      "bookmark_text": "#1A1A1A",
+      "popup": "#FFFFFF",
+      "popup_text": "#1A1A1A",
+      "popup_border": "#DCE1E7",
+      "popup_highlight": "#E3F0FC",
+      "popup_highlight_text": "#1A1A1A",
+      "sidebar": "#F5F7FA",
+      "sidebar_text": "#1A1A1A",
+      "sidebar_border": "#DCE1E7",
+      "sidebar_highlight": "#E3F0FC",
+      "sidebar_highlight_text": "#174C86",
+      "ntp_background": "#FFFFFF",
+      "ntp_card_background": "#ECEFF3",
+      "ntp_text": "#1A1A1A",
+      "focus_outline": "#1D5FA8"
+    }
+  },
+  "dark_theme": {
     "properties": {
       "color_scheme": "dark",
       "content_color_scheme": "dark"

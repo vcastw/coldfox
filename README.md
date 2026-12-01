@@ -107,6 +107,7 @@ each release are for very old 32-bit phones (`armeabi-v7a`) and emulators (`x86_
 | Browse without saving history | Menu (☰) → **New private window**. |
 | Save and fill passwords | Click the **Extensions** button (puzzle piece) in the toolbar, choose **Bitwarden**, and create a free account or log in. |
 | Bring bookmarks from another browser | Menu (☰) → **Bookmarks** → **Manage bookmarks** → **Import and Backup**. |
+| Switch between light and dark | ColdFox copies your computer's setting. Change light/dark mode in your system settings and ColdFox follows. |
 | Go back to Firefox's normal look | Menu (☰) → **Add-ons and themes** → **Themes** → choose another theme. |
 | Fix a website that looks broken | Click the shield 🛡 next to the address and turn protection off **for that site only**. |
 
@@ -144,7 +145,7 @@ The recipe changes four kinds of things:
 1. **Settings** — hundreds of switches, each with a note explaining why (`settings/coldfox.js`).
 2. **Rules** — which search engines exist, which extensions come installed, what is turned
    off for good (`settings/policies.json`).
-3. **Look** — the name, logo, dark theme and pages (`branding/`, `ui/`).
+3. **Look** — the name, logo, light and dark theme and pages (`branding/`, `ui/`).
 4. **Small code changes** — only when there is no other way (`patches/`).
 
 Then a computer at GitHub builds the app for every system, **tests the finished app** (all
@@ -170,7 +171,8 @@ publishes it.
 **Clean and simple**
 - The new tab shows only the logo and a search box. No news, weather, sponsored tiles,
   pop-up offers, AI chatbot or Mozilla welcome screens.
-- A dark theme with soft ice-blue colors, tabs on the side, and a small dock of buttons at
+- A light theme and a dark theme with soft ice-blue colors (ColdFox follows your
+  computer: light when your system is light, dark when it is dark), tabs on the side, and a small dock of buttons at
   the bottom of the sidebar (history, bookmarks).
 
 **Safer**

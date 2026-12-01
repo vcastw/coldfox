@@ -91,7 +91,14 @@ toolbar_field_border toolbar_field_border_focus toolbar_field_focus toolbar_fiel
 toolbar_field_highlight_text toolbar_field_separator toolbar_field_text toolbar_field_text_focus
 toolbar_text toolbar_top_separator toolbar_vertical_separator""".split())
 ok |= set(m.get("theme_experiment", {}).get("colors", {}))
-erros = [f"cor desconhecida: {k}" for k in sorted(set(m["theme"]["colors"]) - ok)]
+# Tema claro em "theme" e escuro em "dark_theme" (o Firefox segue o sistema), com as
+# mesmas cores definidas nos dois.
+escuro = m.get("dark_theme", {}).get("colors", {})
+erros = [f"cor desconhecida: {k}" for k in sorted((set(m["theme"]["colors"]) | set(escuro)) - ok)]
+if not escuro:
+    erros.append("ui/tema sem dark_theme: falta a versão clara ou a escura")
+elif set(escuro) != set(m["theme"]["colors"]):
+    erros.append(f"claro e escuro com cores diferentes: {sorted(set(escuro) ^ set(m['theme']['colors']))}")
 tid = m["browser_specific_settings"]["gecko"]["id"]
 p4 = Path("patches/0004-tema-coldfox.patch").read_text()
 p5 = Path("patches/0005-primeiros-passos.patch").read_text()

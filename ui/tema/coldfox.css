@@ -1,6 +1,8 @@
 /* ColdFox: forma da interface do canvas de design "Coldfox: Software".
    Carregado pelo tema ColdFox (theme_experiment.stylesheet em manifest.json): trocar de
-   tema volta ao visual do Firefox. As cores vêm do manifesto. */
+   tema volta ao visual do Firefox. As cores vêm do manifesto (theme = claro, dark_theme =
+   escuro, conforme o sistema); aqui ficam só as que o manifesto não cobre, nas duas versões.
+   O Firefox marca :root[lwtheme-brighttext] quando a versão escura está ativa. */
 :root {
   --tab-border-radius: 10px;
   --tab-min-height: 36px;
@@ -8,16 +10,25 @@
   --urlbar-min-height: 36px;
   --arrowpanel-border-radius: 14px;
   --panel-border-radius: 14px;
-  --coldfox-line: #333333;
-  --coldfox-field: #2C2C2C;
+  --coldfox-line: #DCE1E7;
+  --coldfox-field: #ECEFF3;
+  --coldfox-hover: rgba(0, 0, 0, .05);
+  --coldfox-selected: #E3F0FC;
   /* Doca de botões no pé da barra lateral: lidas por ui/barra-lateral.css, que fica
      dentro do sidebar-main (shadow DOM, onde este arquivo não alcança). */
   --coldfox-dock-splitter-display: none;
-  --coldfox-dock-background: #1A1A1A;
-  --coldfox-dock-border: 1px solid #333333;
+  --coldfox-dock-background: #F5F7FA;
+  --coldfox-dock-border: 1px solid var(--coldfox-line);
   --coldfox-dock-radius: 16px;
   --coldfox-dock-padding: 4px;
   --coldfox-dock-margin: 8px 10px 10px;
+}
+:root[lwtheme-brighttext] {
+  --coldfox-line: #333333;
+  --coldfox-field: #2C2C2C;
+  --coldfox-hover: rgba(255, 255, 255, .07);
+  --coldfox-selected: #1B2C3D;
+  --coldfox-dock-background: #1A1A1A;
 }
 
 /* Barra de cima: sem linha entre ela e a página. */
@@ -26,7 +37,8 @@
 /* Barra de endereço: campo de 36 px, cantos de 10, borda azul só no foco. */
 #urlbar-background { border-radius: 10px !important; }
 
-/* Abas na lateral: 40 px, cantos de 10; a selecionada sem sombra, em azul-noite. */
+/* Abas na lateral: 40 px, cantos de 10; a selecionada sem sombra, em azul (gelo claro
+   ou azul-noite). */
 #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
   padding-block: 2px !important;
 }
@@ -36,7 +48,7 @@
   outline: none !important;
 }
 #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected]):hover .tab-background {
-  background-color: rgba(255, 255, 255, .07) !important;
+  background-color: var(--coldfox-hover) !important;
 }
 
 /* Fixadas em grade de blocos, como os favoritos do canvas. */
@@ -44,7 +56,7 @@
   background-color: var(--coldfox-field);
 }
 #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[pinned][selected] .tab-background {
-  background-color: #1B2C3D;
+  background-color: var(--coldfox-selected);
 }
 
 /* Área da página: cartão com borda de 1 px e cantos de 14. */

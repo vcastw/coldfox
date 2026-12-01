@@ -260,7 +260,8 @@ pref("nimbus.rollouts.enabled", false);
 // 8. INTERFACE (canvas de design "Coldfox: Software")
 // ===========================================================================
 // Abas na lateral, como no canvas: a barra de cima fica só com endereço e botões.
-// O tema escuro da paleta vem de patches/0004 (tema embutido, ativo por padrão).
+// O tema da paleta vem de patches/0004 (tema embutido, ativo por padrão), claro ou escuro
+// conforme o sistema, como as páginas Claro e Escuro do canvas.
 pref("sidebar.revamp", true);
 pref("sidebar.verticalTabs", true);
 // Botões no pé da barra lateral (a doca do canvas): só histórico e favoritos, sem o
@@ -271,3 +272,6 @@ pref("sidebar.main.tools", "history,bookmarks");
 pref("sidebar.installed.extensions", "{446900e4-71c2-419f-a6a7-df9c091e268b}");
 // Cartão "Arraste abas importantes para cá" no topo das abas (propaganda de recurso)
 pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
+// Janela privativa segue o sistema, como no canvas (que tem versão clara dela), em vez de
+// ficar sempre escura.
+pref("browser.theme.dark-private-windows", false);
