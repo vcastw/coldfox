@@ -58,6 +58,13 @@ for f in content/about-logo.png content/about-logo@2x.png content/about-logo.svg
 done
 grep -q '<title>ColdFox</title>' branding/content/about-wordmark.svg branding/content/firefox-wordmark.svg \
   || { echo "wordmarks sem o texto ColdFox"; exit 1; }
+# Logo do canvas de design: about-logo.svg e o ícone adaptativo do Android saem do logo.png
+# (o logo antigo, vetorial, não pode sobrar em nenhum lugar).
+[ -f branding/logo.png ] && [ ! -e branding/logo.svg ] || { echo "branding/logo.png é o logo (sem logo.svg)"; exit 1; }
+grep -q 'data:image/png;base64,' branding/content/about-logo.svg \
+  && grep -q '@drawable/ic_coldfox_foreground' branding/android/res/drawable/ic_launcher_foreground.xml \
+  && [ -f branding/android/res/drawable-nodpi/ic_coldfox_foreground.webp ] \
+  || { echo "branding desatualizado: rode tools/gen-branding.py"; exit 1; }
 
 echo "== mozconfig: sintaxe shell"
 bash -n mozconfig

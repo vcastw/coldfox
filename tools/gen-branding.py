@@ -1,30 +1,41 @@
 #!/usr/bin/env python3
-"""Gera os ícones e wordmarks do ColdFox em branding/ a partir de branding/logo.svg.
+"""Gera os ícones e wordmarks do ColdFox em branding/ a partir de branding/logo.png.
 
+O logo e as cores vêm do canvas de design "Coldfox: Software" (paleta ColdFox).
 Os arquivos gerados ficam commitados; rode de novo só se o logo mudar.
-Requer Pillow, CairoSVG e a fonte DejaVu Sans Bold:  python3 tools/gen-branding.py
+Requer Pillow, cairocffi e a fonte DejaVu Sans Bold:  python3 tools/gen-branding.py
 """
+import base64
 import io
-import re
 from pathlib import Path
 
-import cairosvg
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-LOGO = ROOT / "branding/logo.svg"
-INK = (11, 20, 38, 255)  # fundo escuro dos ícones do Android: o logo tem partes brancas
-INK_HEX = "#0B1426"
-BLUE = (20, 140, 255, 255)
-VIOLET = (128, 0, 215, 255)  # cor da navegação privativa do Firefox  # texto dos wordmarks: legível em tema claro e escuro
+LOGO = ROOT / "branding/logo.png"  # 1024x1024, fundo transparente
+INK = (26, 26, 26, 255)  # "Fundo" da paleta: o logo é claro e precisa de fundo escuro
+INK_HEX = "#1A1A1A"
+BLUE = (107, 174, 242, 255)  # "Azul glacial": texto dos wordmarks, legível em tema claro e escuro
+NIGHT = (27, 44, 61, 255)  # "Azul noite": fundo do selo da navegação privativa
+FROST = (195, 224, 250, 255)  # "Geada": destaque da navegação privativa
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SS = 4  # supersampling das formas de fundo
 
 
 def render(size):
-    """Rasteriza o logo SVG em size x size, fundo transparente."""
-    png = cairosvg.svg2png(url=str(LOGO), output_width=size, output_height=size)
-    return Image.open(io.BytesIO(png)).convert("RGBA")
+    """O logo em size x size, fundo transparente."""
+    return Image.open(LOGO).convert("RGBA").resize((size, size), Image.LANCZOS)
+
+
+def logo_svg(size=256):
+    """SVG com o logo em PNG embutido (o Firefox pede about-logo.svg; o logo não é vetor)."""
+    buf = io.BytesIO()
+    render(size).save(buf, format="PNG", optimize=True)
+    data = base64.b64encode(buf.getvalue()).decode()
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}"><title>ColdFox</title>'
+        f'<image width="{size}" height="{size}" href="data:image/png;base64,{data}"/></svg>\n'
+    )
 
 
 def logo(size, shape="none"):
@@ -75,42 +86,20 @@ def search_widget(width, height):
     return im
 
 
-def vector_foreground():
-    """Ícone adaptativo do Android: os paths e degradês do SVG (viewBox 512) na zona segura de 108x108."""
-    svg = LOGO.read_text()
-    grads = {}
-    for gid, x1, y1, x2, y2, stops in re.findall(
-        r'<linearGradient id="(\w+)" gradientUnits="userSpaceOnUse" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)">(.*?)</linearGradient>', svg
-    ):
-        items = "".join(
-            f'\n            <item android:offset="{off}" android:color="#FF{color[1:]}" />'
-            for off, color in re.findall(r'<stop offset="([\d.]+)" stop-color="(#[0-9A-Fa-f]{6})"/>', stops)
-        )
-        grads[gid] = (
-            '      <aapt:attr name="android:fillColor">\n'
-            f'        <gradient android:type="linear" android:startX="{x1}" android:startY="{y1}" android:endX="{x2}" android:endY="{y2}">'
-            f"{items}\n        </gradient>\n      </aapt:attr>\n"
-        )
-    paths = re.findall(r'<path fill="(#[0-9A-Fa-f]{6}|url\(#\w+\))" fill-rule="evenodd" d="([^"]+)"/>', svg)
-    assert paths and len(paths) == svg.count("<path"), "paths de logo.svg fora do formato esperado"
-    scale = 60 / 512
-    body = ""
-    for fill, d in paths:
-        if fill.startswith("#"):
-            body += f'    <path android:fillColor="{fill}" android:fillType="evenOdd" android:pathData="{d}" />\n'
-        else:
-            body += f'    <path android:fillType="evenOdd" android:pathData="{d}">\n{grads[fill[5:-1]]}    </path>\n'
-    return (
-        '<?xml version="1.0" encoding="utf-8"?>\n'
-        "<!-- Gerado por tools/gen-branding.py a partir de branding/logo.svg -->\n"
-        '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
-        '    xmlns:aapt="http://schemas.android.com/aapt"\n'
-        '    android:width="108dp"\n    android:height="108dp"\n'
-        '    android:viewportWidth="108"\n    android:viewportHeight="108">\n'
-        f'  <group android:translateX="24" android:translateY="24" android:scaleX="{scale:.6f}" android:scaleY="{scale:.6f}">\n'
-        + body
-        + "  </group>\n</vector>\n"
-    )
+def adaptive_foreground():
+    """Ícone adaptativo do Android: 108dp em 432 px (xxxhdpi), logo em 60dp no centro (zona segura de 66dp)."""
+    im = Image.new("RGBA", (432, 432), (0, 0, 0, 0))
+    im.alpha_composite(render(240), (96, 96))
+    return im
+
+
+FOREGROUND_XML = (
+    '<?xml version="1.0" encoding="utf-8"?>\n'
+    "<!-- Gerado por tools/gen-branding.py a partir de branding/logo.png -->\n"
+    '<bitmap xmlns:android="http://schemas.android.com/apk/res/android"\n'
+    '    android:src="@drawable/ic_coldfox_foreground"\n'
+    '    android:gravity="fill" />\n'
+)
 
 
 def wordmark_svg(fallback):
@@ -133,17 +122,17 @@ def wordmark_svg(fallback):
 
 
 def private_badge(size):
-    """Selo da navegação privativa: máscara branca num círculo violeta."""
+    """Selo da navegação privativa: máscara cor de geada num círculo azul-noite."""
     big = size * SS
     im = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.ellipse([0, 0, big - 1, big - 1], fill=VIOLET)
+    d.ellipse([0, 0, big - 1, big - 1], fill=NIGHT)
     cx, cy = big / 2, big * 0.5
     mw, mh = big * 0.62, big * 0.32
-    d.rounded_rectangle([cx - mw / 2, cy - mh / 2, cx + mw / 2, cy + mh / 2], radius=mh * 0.45, fill=(255, 255, 255, 255))
+    d.rounded_rectangle([cx - mw / 2, cy - mh / 2, cx + mw / 2, cy + mh / 2], radius=mh * 0.45, fill=FROST)
     for side in (-1, 1):  # olhos
         ex = cx + side * mw * 0.24
-        d.ellipse([ex - mw * 0.14, cy - mh * 0.2, ex + mw * 0.14, cy + mh * 0.16], fill=VIOLET)
+        d.ellipse([ex - mw * 0.14, cy - mh * 0.2, ex + mw * 0.14, cy + mh * 0.16], fill=NIGHT)
     return im.resize((size, size), Image.LANCZOS)
 
 
@@ -217,7 +206,7 @@ def main():
         save(render(size), content / name)
     for name, size in (("about-logo-private.png", 192), ("about-logo-private@2x.png", 384)):
         save(private_icon(size), content / name)
-    (content / "about-logo.svg").write_text(LOGO.read_text())
+    (content / "about-logo.svg").write_text(logo_svg())
     (content / "about-wordmark.svg").write_text(wordmark_svg("#fff"))  # janela "Sobre"
     (content / "firefox-wordmark.svg").write_text(wordmark_svg(INK_HEX))  # nova aba
     save(banner((300, 236), 128, 30).convert("RGB"), content / "about.png")
@@ -255,7 +244,8 @@ def main():
     for variant in ("normal", "private"):
         save(text_image(419, 93), res / f"drawable-nodpi/ic_wordmark_text_{variant}.webp")
     (res / "drawable").mkdir(parents=True, exist_ok=True)
-    (res / "drawable/ic_launcher_foreground.xml").write_text(vector_foreground())
+    (res / "drawable/ic_launcher_foreground.xml").write_text(FOREGROUND_XML)
+    save(adaptive_foreground(), res / "drawable-nodpi/ic_coldfox_foreground.webp")
     (res / "values").mkdir(parents=True, exist_ok=True)
     (res / "values/colors.xml").write_text(
         '<?xml version="1.0" encoding="utf-8"?>\n<!-- Gerado por tools/gen-branding.py -->\n'

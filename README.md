@@ -1,4 +1,4 @@
-<p align="center"><img src="branding/logo.svg" width="128" alt="Logo do ColdFox"></p>
+<p align="center"><img src="branding/logo.png" width="128" alt="Logo do ColdFox"></p>
 
 # ColdFox
 
@@ -103,7 +103,7 @@ ele é um conjunto pequeno e auditável de arquivos aplicado sobre o código-fon
 | `mozconfig` | Opções de compilação de todas as plataformas |
 | `settings/coldfox.js` | Prefs padrão/travadas, cada uma com o motivo |
 | `settings/policies.json` | Políticas do desktop (buscador, extensões de fábrica, IA, mensagens) |
-| `branding/` | Nome e logo (`logo.svg`); ícones, wordmarks, janela "Sobre" e imagens do instalador são gerados dele por `tools/gen-branding.py` |
+| `branding/` | Nome e logo (`logo.png`, do canvas de design "Coldfox: Software"); ícones, wordmarks, janela "Sobre" e imagens do instalador são gerados dele por `tools/gen-branding.py`, com a paleta ColdFox |
 | `patches/` | Alterações no código-fonte (último recurso) |
 | `scripts/` | Baixar fonte, preparar, compilar, empacotar |
 | `tests/` | Lint estático e teste de runtime num navegador real |
