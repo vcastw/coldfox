@@ -20,6 +20,9 @@ permissions:
 env:
   # Runners gratuitos têm pouca RAM e disco: sem LTO.
   COLDFOX_FAST_BUILD: "1"
+  # Tag do release gravada no navegador (pref coldfox.version, aviso de versão nova);
+  # vazia nas compilações de teste. scripts/prepare.sh valida o formato vX.Y.
+  COLDFOX_VERSION: ${{ inputs.release_tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || '' }}
 
 jobs:
   # Release sem a chave do projeto falha aqui, em segundos, e não depois de horas de

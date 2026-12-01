@@ -154,7 +154,18 @@ const {SearchService} = ChromeUtils.importESModule("moz-src:///toolkit/component
       .then(r => r.ok, () => false);
   }
   const welcomeUrl = Services.prefs.getStringPref("startup.homepage_welcome_url", "");
-  done({names, def, vendor: Services.appinfo.vendor, themeActive: !!theme?.isActive, welcome, welcomeUrl});
+  // Aviso de versão nova (ui/atualizacoes, patches/0006): módulo presente e comparação certa.
+  let update = null;
+  if (coldfox) {
+    try {
+      const {ColdFoxAtualizacoes: A} = ChromeUtils.importESModule("resource:///modules/ColdFoxAtualizacoes.sys.mjs");
+      update = [A.maisNova("v0.3", "v0.2"), A.maisNova("v0.10", "v0.9"), A.maisNova("v0.2", "v0.2"),
+                A.maisNova("v0.1", "v0.2"), A.maisNova("v1<x>", "v0.2")].join();
+    } catch (e) {
+      update = String(e);
+    }
+  }
+  done({names, def, vendor: Services.appinfo.vendor, themeActive: !!theme?.isActive, welcome, welcomeUrl, update});
 })().catch(e => done({error: String(e)}));
 """
 
@@ -217,6 +228,8 @@ def main():
             failures.append("página Primeiros passos ausente")
         if search["vendor"] == "ColdFox" and "primeiros-passos" not in search["welcomeUrl"]:
             failures.append(f'primeira abertura não abre Primeiros passos: {search["welcomeUrl"]!r}')
+        if search["vendor"] == "ColdFox" and search["update"] != "true,true,false,false,false":
+            failures.append(f'aviso de versão nova: {search["update"]!r}')
         if search["def"] != engines["Default"]:
             failures.append(f'buscador padrão: esperado {engines["Default"]!r}, obtido {search["def"]!r}')
 

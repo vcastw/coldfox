@@ -113,6 +113,22 @@ for f in sorted(Path("ui/tema").iterdir()):
 for f in sorted(Path("ui/primeiros-passos").iterdir()):
     if f"(content/coldfox/{f.name})" not in p5:
         erros.append(f"ui/primeiros-passos/{f.name} fora do jar.mn (patches/0005)")
+# Aviso de versão nova (ui/atualizacoes, patches/0006): registrado, copiado, ligado de
+# fábrica sem trava, link fixo (nunca o html_url da resposta) e host declarado.
+p6 = Path("patches/0006-aviso-de-versao-nova.patch").read_text()
+for f in sorted(Path("ui/atualizacoes").glob("*.sys.mjs")):
+    nome = f.stem.split(".")[0]
+    if f'+    "{f.name}",' not in p6 or f"resource:///modules/{f.name} {nome}.init" not in p6:
+        erros.append(f"ui/atualizacoes/{f.name} não registrado em patches/0006")
+    if f"ui/atualizacoes/{f.name}" not in Path("scripts/prepare.sh").read_text():
+        erros.append(f"ui/atualizacoes/{f.name} não é copiado por scripts/prepare.sh")
+    src = f.read_text()
+    if "html_url" in src or 'const PAGINA = "https://github.com/vcastw/coldfox/releases/latest";' not in src:
+        erros.append(f"{f.name}: o link aberto deve ser fixo, não vir da resposta do GitHub")
+if 'pref("coldfox.update.notify", true);' not in Path("settings/coldfox.js").read_text():
+    erros.append("coldfox.update.notify deve vir ligado e sem trava (a pessoa pode desligar)")
+if not any(l.split()[:1] == ["api.github.com"] for l in Path("tests/allowed-hosts.txt").read_text().splitlines()):
+    erros.append("api.github.com (aviso de versão nova) fora de tests/allowed-hosts.txt")
 css = m.get("theme_experiment", {}).get("stylesheet")
 if not css or not Path("ui/tema", css).is_file():
     erros.append("theme_experiment.stylesheet ausente")

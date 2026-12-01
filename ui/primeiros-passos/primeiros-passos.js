@@ -33,6 +33,13 @@ window.addEventListener("DOMContentLoaded", () => {
   marcarProtecao();
   marcarBuscaAtual().catch(console.error);
 
+  // Aviso de versão nova (ui/atualizacoes): ligado de fábrica, a pessoa pode desligar.
+  const aviso = document.getElementById("aviso-versao");
+  aviso.checked = Services.prefs.getBoolPref("coldfox.update.notify", true);
+  aviso.addEventListener("change", () => {
+    Services.prefs.setBoolPref("coldfox.update.notify", aviso.checked);
+  });
+
   document.getElementById("importar").addEventListener("click", () => {
     MigrationUtils.showMigrationWizard(chromeWindow(), {
       entrypoint: MigrationUtils.MIGRATION_ENTRYPOINTS.UNKNOWN,

@@ -275,3 +275,8 @@ pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
 // Janela privativa segue o sistema, como no canvas (que tem versão clara dela), em vez de
 // ficar sempre escura.
 pref("browser.theme.dark-private-windows", false);
+
+// Aviso de versão nova (ui/atualizacoes, patches/0006): sem atualizador automático, uma
+// consulta por dia ao último release no GitHub (api.github.com) e uma barra se houver um
+// mais novo. Ligado de fábrica; "Não avisar mais" na barra ou Primeiros passos desligam.
+pref("coldfox.update.notify", true);

@@ -26,6 +26,7 @@ or check that proves it.
 | Getting started page | A privileged `chrome://` page with no outside content: its security policy (CSP) allows only `chrome:`, and nothing comes from the web; it only changes browser settings (protection, search engine, default browser) when the person clicks. | `tests/lint.sh` checks every file in `ui/` is registered; `tests/check-runtime.py` checks in the built ColdFox that the page exists and the theme is active. |
 | Certificate pinning | Strict mode (`security.cert_pinning.enforcement_level = 2`): Mozilla's servers refuse even certificates you installed by hand. | `tests/check-runtime.py` (pref value). Proven in practice: a proxy that intercepts HTTPS cannot pretend to be `addons.mozilla.org`. |
 | Late security fixes | `.github/workflows/versao-nova.yml` checks every day the Firefox version of the latest release against Mozilla's, and opens an issue (or starts the release, with `AUTO_RELEASE=true`). | `tests/test-release.sh` covers the version comparison and the next tag. |
+| New-version notice | `ui/atualizacoes/ColdFoxAtualizacoes.sys.mjs` (`patches/0006`) asks `api.github.com` once a day for the latest release, with no cookies or referrer. From the answer it only uses `tag_name`, and only if it looks like `vX.Y(.Z)`; the Download button always opens the fixed page `github.com/vcastw/coldfox/releases/latest`, never a link from the answer. Only release builds (which know their own tag) ask. On by default; the person can turn it off. | `tests/lint.sh` checks it is registered and copied, that the link is fixed, that the pref is on and not locked, and that `api.github.com` is declared; `tests/check-runtime.py` checks in the built ColdFox the version comparison (newer, equal, older, malformed). Tested by hand with fake answers: a malformed tag and a foreign `html_url` are ignored. |
 | Fewer programs shipped | `pingsender` (sends telemetry when closing) is not built (`patches/0002`); `application.ini` says `Vendor=ColdFox` (`patches/0003`). | `scripts/package.sh` refuses a Linux package with `pingsender` or another Vendor (`tests/test-package.sh`). |
 
 ## Known weak spots
@@ -34,7 +35,10 @@ We prefer to tell you than to hide them.
 
 - **No automatic updates.** The biggest risk: ColdFox only gets security fixes when a new
   release is published and you install it. The daily new-version check shortens the delay
-  on the project side, but you still install it yourself. With `AUTO_RELEASE=true`, a
+  on the project side and the in-browser notice tells you, but you still install it
+  yourself. The notice trusts GitHub: someone who controls this repository (or GitHub)
+  could hide a new version or announce a fake number, but cannot change where Download
+  leads. GitHub (Microsoft) sees your IP address once a day. Android has no notice yet. With `AUTO_RELEASE=true`, a
   release goes out without a human reviewing it (the source and CI checks still apply).
 - **Google Safe Browsing is off.** Less protection against phishing and malware; uBlock
   Origin's lists cover only part of it.

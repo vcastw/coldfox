@@ -1,0 +1,29 @@
+Registra o aviso de versão nova do ColdFox (ui/atualizacoes/ColdFoxAtualizacoes.sys.mjs).
+
+O módulo é copiado para browser/modules/ por scripts/prepare.sh; aqui ele entra no
+EXTRA_JS_MODULES (vira resource:///modules/ColdFoxAtualizacoes.sys.mjs) e na categoria
+browser-idle-startup, que o chama depois que a janela abre, sem atrasar o início.
+
+---
+diff -ruN a/browser/components/BrowserComponents.manifest b/browser/components/BrowserComponents.manifest
+--- a/browser/components/BrowserComponents.manifest
++++ b/browser/components/BrowserComponents.manifest
+@@ -124,6 +124,7 @@
+ 
+ category browser-idle-startup moz-src:///browser/components/places/PlacesUIUtils.sys.mjs PlacesUIUtils.unblockToolbars
+ category browser-idle-startup resource:///modules/BuiltInThemes.sys.mjs BuiltInThemes.ensureBuiltInThemes
++category browser-idle-startup resource:///modules/ColdFoxAtualizacoes.sys.mjs ColdFoxAtualizacoes.init
+ category browser-idle-startup resource://gre/modules/RFPHelper.sys.mjs RFPHelper.init
+ category browser-idle-startup resource://gre/modules/Blocklist.sys.mjs Blocklist.loadBlocklistAsync
+ category browser-idle-startup resource://gre/modules/psm/RemoteSecuritySettings.sys.mjs RemoteSecuritySettings.init
+diff -ruN a/browser/modules/moz.build b/browser/modules/moz.build
+--- a/browser/modules/moz.build
++++ b/browser/modules/moz.build
+@@ -117,6 +117,7 @@
+     "BrowserUIUtils.sys.mjs",
+     "BrowserUsageTelemetry.sys.mjs",
+     "BrowserWindowTracker.sys.mjs",
++    "ColdFoxAtualizacoes.sys.mjs",
+     "ContentCrashHandlers.sys.mjs",
+     "Dedupe.sys.mjs",
+     "Discovery.sys.mjs",

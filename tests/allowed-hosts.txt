@@ -7,6 +7,7 @@ firefox-settings.mozilla-backup.org  segurança: servidor reserva do anterior, u
 content-signature-2.cdn.mozilla.net  segurança: cadeia de certificados que assina as listas acima
 firefox-settings-attachments.cdn.mozilla.net  segurança: arquivos grandes das listas acima (ex.: CRLite)
 addons.mozilla.org  extensões de fábrica: download na primeira execução
+api.github.com  aviso de versão nova (ui/atualizacoes): uma consulta por dia ao último release, só em compilação de release; desliga com coldfox.update.notify
 versioncheck-bg.addons.mozilla.org  extensões: verificação de atualizações de segurança
 
 # --- Extensão uBlock Origin: listas de filtros padrão ---

@@ -85,9 +85,9 @@ each release are for very old 32-bit phones (`armeabi-v7a`) and emulators (`x86_
 
 ### The first time you open it
 
-- A **Getting started** page opens. In four steps you can bring your bookmarks and history
+- A **Getting started** page opens. In five steps you can bring your bookmarks and history
   from another browser, make ColdFox your default browser, choose how strict the protection
-  is, and pick your search engine. You can skip it and do this later. (For now this page
+  is, pick your search engine, and keep or turn off the new-version notice. You can skip it and do this later. (For now this page
   is in Portuguese; an English version is planned.)
 - In the first few seconds online, ColdFox installs four helpers (extensions) from
   Mozilla's official store: **uBlock Origin**, **Privacy Badger**, **Decentraleyes** and
@@ -124,11 +124,21 @@ There are three, and none of them tracks you:
 ## Staying up to date
 
 ColdFox **does not update itself**. This is important: an old browser is the biggest
-security risk there is. To get new versions:
+security risk there is. But it **tells you** when a new version is out:
 
-1. On this GitHub page, click **Watch** → **Custom** → tick **Releases** → **Apply**.
-   GitHub will email you when a new version comes out.
-2. When it does, download it and install it over the old one (your data stays).
+- Once a day, ColdFox asks GitHub "what is the newest ColdFox?". If yours is older, a bar
+  appears at the top of the window: *"ColdFox v0.3 is out, with security fixes"*, with a
+  **Download** button.
+- Click **Download**, install the new version over the old one, and you are done. Your
+  bookmarks, history and settings stay.
+- **This is on by default, and you can turn it off:** click **Don't remind me** on the bar,
+  or untick it on the Getting started page.
+- What GitHub sees: that a computer at your internet address asked about the newest
+  ColdFox, once a day. Nothing else is sent (no cookies, no ID). GitHub belongs to
+  Microsoft.
+
+Want an email too? On this GitHub page, click **Watch** → **Custom** → tick **Releases** →
+**Apply**.
 
 Behind the scenes, a robot checks every day whether Mozilla released a new Firefox, so the
 project knows when to publish a new ColdFox.
@@ -223,6 +233,7 @@ automatically on every change (`tests/check-network.py`); the full list with rea
 | GitHub, jsDelivr, GitLab and others in the list | uBlock Origin's block lists | uBlock Origin's settings |
 | `www.eff.org` | Privacy Badger's data | Remove the extension |
 | `api.bitwarden.com` | Bitwarden loads its server settings when it starts, even without an account | Remove the extension or use your own server |
+| `api.github.com` | New-version check, once a day (only in published releases, not test builds) | **Don't remind me** on the bar, or pref `coldfox.update.notify` |
 
 In the same test, normal Firefox talked to 13 places, including three Google services, Cisco,
 a location service, studies, accounts, push notifications and captive-portal checks.
@@ -235,7 +246,8 @@ Every choice has a cost. Here is what you give up, and how to get it back:
   uBlock Origin's lists cover part of it, not all. To turn it back on: Settings → Privacy &
   Security → **Block dangerous and deceptive content**, and restore the
   `browser.safebrowsing.provider.google*` prefs.
-- **No automatic updates.** You must install each new ColdFox yourself (see
+- **No automatic updates.** ColdFox tells you when a new version is out, but you must
+  download and install it yourself (see
   [Staying up to date](#staying-up-to-date)). If you will not do that, use
   [only the settings](#use-only-the-settings-on-a-normal-firefox) on a normal Firefox instead.
 - **Firefox does not save passwords or cards.** Nothing to steal from the browser profile.
@@ -427,9 +439,9 @@ Done and verified:
 - [x] Release APK always signed with the project key
 - [x] Releases with fixed download links, `SHA256SUMS` and provenance attestation
 - [x] Daily check for a new Firefox version (warning issue or automatic release)
+- [x] New-version notice inside the browser (desktop; on by default, can be turned off)
 
 To do:
-- [ ] Update notice inside the browser
 - [ ] Getting started page in English (today it is in Portuguese)
 - [ ] Android: remaining "Firefox" text and alternative icons; test on a real device;
   same search engines and Bitwarden as desktop
