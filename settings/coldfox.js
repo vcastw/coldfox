@@ -170,6 +170,11 @@ pref("browser.compactmode.show", true);
 pref("browser.uidensity", 1);
 pref("browser.toolbars.bookmarks.visibility", "never");
 
+// Janela de Termos de Uso e coleta de dados da Mozilla na primeira abertura (o Firefox
+// oficial a mostra; o ColdFox não envia dados e não tem termos da Mozilla a aceitar)
+pref("termsofuse.bypassNotification", true);
+pref("browser.preonboarding.enabled", false);
+
 // ===========================================================================
 // 5. SEGURANÇA E PRIVACIDADE
 // ===========================================================================
@@ -254,3 +259,5 @@ pref("nimbus.rollouts.enabled", false);
 // O tema escuro da paleta vem de patches/0004 (tema embutido, ativo por padrão).
 pref("sidebar.revamp", true);
 pref("sidebar.verticalTabs", true);
+// Cartão "Arraste abas importantes para cá" no topo das abas (propaganda de recurso)
+pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);

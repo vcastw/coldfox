@@ -60,11 +60,14 @@ grep -q '<title>ColdFox</title>' branding/content/about-wordmark.svg branding/co
   || { echo "wordmarks sem o texto ColdFox"; exit 1; }
 # Logo do canvas de design: about-logo.svg e o ícone adaptativo do Android saem do logo.png
 # (o logo antigo, vetorial, não pode sobrar em nenhum lugar).
-[ -f branding/logo.png ] && [ ! -e branding/logo.svg ] || { echo "branding/logo.png é o logo (sem logo.svg)"; exit 1; }
-grep -q 'data:image/png;base64,' branding/content/about-logo.svg \
-  && grep -q '@drawable/ic_coldfox_foreground' branding/android/res/drawable/ic_launcher_foreground.xml \
-  && [ -f branding/android/res/drawable-nodpi/ic_coldfox_foreground.webp ] \
-  || { echo "branding desatualizado: rode tools/gen-branding.py"; exit 1; }
+if [ ! -f branding/logo.png ] || [ -e branding/logo.svg ]; then
+  echo "branding/logo.png é o logo (sem logo.svg)"; exit 1
+fi
+if ! grep -q 'data:image/png;base64,' branding/content/about-logo.svg \
+  || ! grep -q '@drawable/ic_coldfox_foreground' branding/android/res/drawable/ic_launcher_foreground.xml \
+  || [ ! -f branding/android/res/drawable-nodpi/ic_coldfox_foreground.webp ]; then
+  echo "branding desatualizado: rode tools/gen-branding.py"; exit 1
+fi
 
 echo "== patches/0004: manifesto do tema ColdFox"
 # Chave de cor desconhecida é ignorada em silêncio pelo Firefox; JSON quebrado derruba o tema.

@@ -121,7 +121,7 @@ ele é um conjunto pequeno e auditável de arquivos aplicado sobre o código-fon
 **Sem big techs por padrão**
 - Três buscadores, todos sem rastreamento: Startpage (padrão; resultados do Google por
   intermediário, sem repassar quem pesquisa), Brave Search (índice próprio) e DuckDuckGo. Google, Bing, Amazon,
-  eBay, Perplexity e Wikipédia removidos.
+  eBay, Perplexity, MercadoLivre e Wikipédia removidos.
 - Gerenciador de senhas e preenchimento de cartões desligados (`PasswordManagerEnabled`,
   `AutofillCreditCardEnabled`).
 - Google Safe Browsing desligado; DRM Widevine (Google) desligado e sem atualização pelo
@@ -132,7 +132,8 @@ ele é um conjunto pequeno e auditável de arquivos aplicado sobre o código-fon
 
 **Minimalista**
 - Página inicial e nova aba em branco; sem conteúdo patrocinado, promoções, onboarding,
-  recomendações ou IA embutida (chatbot, link preview, grupos de abas "inteligentes").
+  recomendações ou IA embutida (chatbot, link preview, grupos de abas "inteligentes"); sem a
+  janela de Termos de Uso e coleta de dados da Mozilla na primeira abertura.
 - Interface compacta, sem barra de favoritos por padrão.
 - Visual do canvas de design "Coldfox: Software": abas na lateral e o tema escuro ColdFox
   (base neutra #1A1A1A com os azuis de gelo da logo no foco, na aba selecionada e nos

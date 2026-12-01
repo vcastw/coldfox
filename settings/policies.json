@@ -40,7 +40,9 @@
         "Perplexity",
         "Wikipedia (en)",
         "Ecosia",
-        "Qwant"
+        "Qwant",
+        "Wikipédia (pt)",
+        "MercadoLivre"
       ]
     },
     "PasswordManagerEnabled": false,

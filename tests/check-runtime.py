@@ -125,12 +125,14 @@ return {
 SEARCH_SCRIPT = """
 const done = arguments[arguments.length - 1];
 const [expectedDefault, THEME_ID] = arguments;
+// Firefox 140+: o serviço de busca é o módulo SearchService (Services.search saiu).
+const {SearchService} = ChromeUtils.importESModule("moz-src:///toolkit/components/search/SearchService.sys.mjs");
 (async () => {
-  await Services.search.init();
+  await SearchService.init();
   let names = [], def = null;
   for (let i = 0; i < 60; i++) {
-    names = (await Services.search.getVisibleEngines()).map(e => e.name);
-    def = (await Services.search.getDefault()).name;
+    names = (await SearchService.getVisibleEngines()).map(e => e.name);
+    def = (await SearchService.getDefault()).name;
     if (def === expectedDefault) break;
     await new Promise(r => setTimeout(r, 500));
   }
