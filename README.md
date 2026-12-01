@@ -183,7 +183,7 @@ Todas são "Recomendadas" pela Mozilla (revisadas a cada versão) e você pode r
 | [uBlock Origin](https://addons.mozilla.org/firefox/addon/ublock-origin/) | Bloqueia anúncios, rastreadores e domínios de malware |
 | [Privacy Badger](https://addons.mozilla.org/firefox/addon/privacy-badger17/) (EFF) | Bloqueia rastreadores pelo comportamento e envia o sinal de "não venda meus dados" (GPC) |
 | [Decentraleyes](https://addons.mozilla.org/firefox/addon/decentraleyes/) | Serve bibliotecas comuns (jQuery, etc.) localmente, sem consultar CDNs de terceiros |
-| [Bitwarden](https://addons.mozilla.org/firefox/addon/bitwarden-password-manager/) | Gerenciador de senhas open-source com criptografia de ponta a ponta, no lugar do gerenciador do Firefox (desligado). Só se conecta aos servidores do Bitwarden depois que você entra numa conta |
+| [Bitwarden](https://addons.mozilla.org/firefox/addon/bitwarden-password-manager/) | Gerenciador de senhas open-source com criptografia de ponta a ponta, no lugar do gerenciador do Firefox (desligado). Ao iniciar, busca a configuração do servidor do Bitwarden mesmo sem conta |
 
 No Android, uBlock Origin, Privacy Badger e Decentraleyes são instaladas na primeira abertura do app (veja [Notas por plataforma](#notas-por-plataforma)).
 
@@ -199,6 +199,7 @@ completa e o motivo de cada host estão em `tests/allowed-hosts.txt`):
 | `addons.mozilla.org`, `versioncheck-bg.addons.mozilla.org` | Instalar as extensões de fábrica e buscar atualizações de segurança delas | Remover a extensão; `extensions.update.enabled` |
 | GitHub, jsDelivr, GitLab e outros listados | Listas de filtros do uBlock Origin | Configurações do uBlock Origin |
 | `www.eff.org` | Dados do Privacy Badger | Remover a extensão |
+| `api.bitwarden.com` | Configuração do servidor do Bitwarden ao iniciar, mesmo sem conta | Remover a extensão ou usar um servidor próprio |
 
 Na mesma medição, o Firefox oficial contatou 13 destinos, entre eles três do Google
 (Safe Browsing, atualizador de plugins e `dl.google.com`), a Cisco (codec), serviço de

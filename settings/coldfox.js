@@ -266,5 +266,8 @@ pref("sidebar.verticalTabs", true);
 // Botões no pé da barra lateral (a doca do canvas): só histórico e favoritos, sem o
 // chatbot de IA, abas de outros dispositivos e lista de abas.
 pref("sidebar.main.tools", "history,bookmarks");
+// O Bitwarden (extensão de fábrica) tem painel lateral; marcado como já visto, ele não entra
+// sozinho na doca do canvas. Dá para pô-lo lá em Personalizar barra lateral.
+pref("sidebar.installed.extensions", "{446900e4-71c2-419f-a6a7-df9c091e268b}");
 // Cartão "Arraste abas importantes para cá" no topo das abas (propaganda de recurso)
 pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);

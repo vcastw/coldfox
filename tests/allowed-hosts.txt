@@ -21,5 +21,8 @@ publicsuffix.org  extensão uBlock Origin: lista de sufixos públicos de domíni
 easylist.to  extensão uBlock Origin: EasyList/EasyPrivacy
 secure.fanboy.co.nz  extensão uBlock Origin: listas Fanboy (espelho)
 
+# --- Extensão Bitwarden ---
+api.bitwarden.com  extensão Bitwarden: busca a configuração do servidor padrão ao iniciar, mesmo sem conta; some ao remover a extensão ou apontar para servidor próprio
+
 # --- Extensão Privacy Badger ---
 www.eff.org  extensão Privacy Badger: lista de exceções (yellowlist) e atualizações de dados
