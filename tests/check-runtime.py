@@ -3,7 +3,9 @@
 configuração aplicada e confere, via Marionette, que:
 
   * toda pref de settings/coldfox.js tem o valor esperado (e está travada, se `locked`);
-  * as políticas de policies.json estão ativas e foram aceitas sem erro.
+  * as políticas de policies.json estão ativas e foram aceitas sem erro;
+  * os buscadores visíveis são exatamente os de SearchEngines.Add + DuckDuckGo, com o
+    padrão de SearchEngines.Default (só quatro opções, sem Google, Bing etc.).
 
 Uso: tests/check-runtime.py /caminho/para/firefox   (o executável)
 """
@@ -119,6 +121,26 @@ return {
 };
 """
 
+# A política SearchEngines é aplicada depois que o serviço de busca inicia: espera até 30 s.
+SEARCH_SCRIPT = """
+const done = arguments[arguments.length - 1];
+const [expectedDefault] = arguments;
+(async () => {
+  await Services.search.init();
+  let names = [], def = null;
+  for (let i = 0; i < 60; i++) {
+    names = (await Services.search.getVisibleEngines()).map(e => e.name);
+    def = (await Services.search.getDefault()).name;
+    if (def === expectedDefault) break;
+    await new Promise(r => setTimeout(r, 500));
+  }
+  done({names, def});
+})().catch(e => done({error: String(e)}));
+"""
+
+# Além dos adicionados pela política, só este buscador embutido do Firefox fica.
+BUILTIN_SEARCH = {"DuckDuckGo"}
+
 
 def main():
     if len(sys.argv) != 2:
@@ -137,6 +159,11 @@ def main():
             m.send("WebDriver:NewSession", {})
             m.send("Marionette:SetContext", {"value": "chrome"})
             got = m.send("WebDriver:ExecuteScript", {"script": CHROME_SCRIPT, "args": [prefs]})["value"]
+            engines = policies["SearchEngines"]
+            m.send("WebDriver:SetTimeouts", {"script": 60000})
+            search = m.send("WebDriver:ExecuteAsyncScript", {
+                "script": SEARCH_SCRIPT, "args": [engines["Default"]],
+            })["value"]
         finally:
             stop(proc)
 
@@ -154,6 +181,15 @@ def main():
     missing = sorted(set(policies) - set(got["activePolicies"]))
     if missing:
         failures.append(f"políticas rejeitadas/ignoradas: {', '.join(missing)}")
+
+    if "error" in search:
+        failures.append(f'serviço de busca: {search["error"]}')
+    else:
+        want = {e["Name"] for e in engines["Add"]} | BUILTIN_SEARCH
+        if set(search["names"]) != want:
+            failures.append(f'buscadores: esperado {sorted(want)}, obtido {sorted(search["names"])}')
+        if search["def"] != engines["Default"]:
+            failures.append(f'buscador padrão: esperado {engines["Default"]!r}, obtido {search["def"]!r}')
 
     print(f'{got["app"]}: {len(prefs)} prefs e {len(policies)} políticas conferidas')
     if failures:

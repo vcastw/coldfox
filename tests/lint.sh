@@ -6,6 +6,16 @@ cd "$(dirname "$0")/.."
 echo "== policies.json é JSON válido"
 jq -e '.policies | type == "object"' settings/policies.json >/dev/null
 
+echo "== policies.json: buscadores e credenciais"
+# Buscador padrão precisa existir (senão o Firefox ignora o Default em silêncio);
+# todo buscador adicionado vai por HTTPS; senhas e cartões ficam desligados.
+jq -e '.policies.SearchEngines as $s
+  | ([$s.Add[].Name] + ["DuckDuckGo"] | index($s.Default)) != null
+  and all($s.Add[]; .URLTemplate | startswith("https://") and contains("{searchTerms}"))' \
+  settings/policies.json >/dev/null || { echo "SearchEngines inválido"; exit 1; }
+jq -e '.policies.PasswordManagerEnabled == false and .policies.AutofillCreditCardEnabled == false' \
+  settings/policies.json >/dev/null || { echo "senhas/cartões deveriam estar desligados"; exit 1; }
+
 echo "== coldfox.js: formato das prefs e duplicadas"
 # Só comentários //, linhas vazias e pref("nome", literal[, locked]); — é o que o
 # pré-processador de prefs do Firefox aceita sem surpresas.

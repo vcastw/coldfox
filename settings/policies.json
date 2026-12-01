@@ -15,15 +15,44 @@
       "MoreFromMozilla": false
     },
     "SearchEngines": {
-      "Default": "DuckDuckGo",
+      "Add": [
+        {
+          "Name": "Startpage",
+          "Description": "Pesquisas privadas com resultados de alta relevância.",
+          "URLTemplate": "https://www.startpage.com/sp/search?query={searchTerms}",
+          "Method": "GET",
+          "Alias": "@startpage"
+        },
+        {
+          "Name": "SearXNG",
+          "Description": "Busca agregada, open-source e orientada à privacidade.",
+          "URLTemplate": "https://searx.tiekoetter.com/search?q={searchTerms}",
+          "Method": "GET",
+          "Alias": "@searxng"
+        },
+        {
+          "Name": "Brave Search",
+          "Description": "Resultados de um índice independente.",
+          "URLTemplate": "https://search.brave.com/search?q={searchTerms}",
+          "Method": "GET",
+          "Alias": "@brave"
+        }
+      ],
+      "Default": "Startpage",
       "Remove": [
         "Google",
         "Bing",
         "Amazon.com",
         "eBay",
-        "Perplexity"
+        "Perplexity",
+        "Wikipedia (en)",
+        "Ecosia",
+        "Qwant"
       ]
     },
+    "PasswordManagerEnabled": false,
+    "OfferToSaveLogins": false,
+    "AutofillCreditCardEnabled": false,
     "ExtensionSettings": {
       "uBlock0@raymondhill.net": {
         "installation_mode": "normal_installed",

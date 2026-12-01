@@ -76,10 +76,13 @@ gh attestation verify coldfox-<arquivo> -R vcastw/coldfox
 
 **No primeiro uso**
 - O ColdFox usa um perfil próprio: não mexe no Firefox instalado nem importa nada sozinho.
-  Para trazer favoritos e senhas: menu → Favoritos → Gerenciar favoritos → Importar e backup.
+  Para trazer favoritos: menu → Favoritos → Gerenciar favoritos → Importar e backup.
 - uBlock Origin, Privacy Badger e Decentraleyes são baixados da loja da Mozilla nos primeiros
   segundos com internet. Dá para remover qualquer um em Extensões.
-- O buscador é o DuckDuckGo; troque em Configurações → Pesquisa.
+- São quatro buscadores: Startpage (padrão), SearXNG, Brave Search e DuckDuckGo; troque em
+  Configurações → Pesquisa ou digite `@startpage`, `@searxng`, `@brave` ou `@ddg` na barra.
+- O ColdFox não guarda senhas nem cartões: use um gerenciador de senhas à parte (ex.: KeePassXC
+  ou Bitwarden).
 - Alguns sites quebram com as proteções ligadas (vídeo com DRM, sites só em HTTP). Veja
   [Decisões com custo](#decisões-com-custo--leia-antes-de-usar) para o que religar.
 
@@ -116,7 +119,12 @@ ele é um conjunto pequeno e auditável de arquivos aplicado sobre o código-fon
   de push da Mozilla.
 
 **Sem big techs por padrão**
-- Buscador padrão DuckDuckGo; Google, Bing, Amazon, eBay e Perplexity removidos.
+- Quatro buscadores, todos sem rastreamento: Startpage (padrão; resultados do Google por
+  intermediário, sem repassar quem pesquisa), SearXNG (instância pública
+  `searx.tiekoetter.com`), Brave Search (índice próprio) e DuckDuckGo. Google, Bing, Amazon,
+  eBay, Perplexity e Wikipédia removidos.
+- Gerenciador de senhas e preenchimento de cartões desligados (`PasswordManagerEnabled`,
+  `AutofillCreditCardEnabled`).
 - Google Safe Browsing desligado; DRM Widevine (Google) desligado e sem atualização pelo
   servidor do Google; geolocalização via BeaconDB em vez do Google; o DNS criptografado (DoH) não é
   ativado sozinho e, quando você o liga, usa o Quad9 (fundação suíça sem fins lucrativos,
@@ -190,6 +198,13 @@ localização, estudos (Normandy), contas, push e detecção de portal cativo.
 - **Sem atualizador automático.** O atualizador da Mozilla é removido; você precisa instalar
   cada novo release do ColdFox. Navegador desatualizado é o maior risco de segurança que existe —
   enquanto o projeto não publicar releases a cada ESR, prefira usar só a configuração (abaixo).
+- **Sem gerenciador de senhas nem cartões.** O navegador não guarda credenciais (nada para
+  roubar do perfil), mas você precisa de um gerenciador à parte; sem ele a tentação é repetir
+  senha. A política trava a opção; para religar, remova `PasswordManagerEnabled`,
+  `OfferToSaveLogins` e `AutofillCreditCardEnabled` de `policies.json`.
+- **SearXNG depende de uma instância pública** (`searx.tiekoetter.com`), mantida por
+  terceiros; ela vê suas pesquisas como qualquer buscador. Troque o endereço em
+  `policies.json` se preferir outra instância ou a sua.
 - **DRM desligado.** Netflix, Spotify etc. não tocam até reativar o DRM nas Configurações.
 - **Sem push em segundo plano.** Notificações de sites só chegam com a aba aberta
   (`dom.push.connection.enabled`).
