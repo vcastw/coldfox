@@ -50,12 +50,12 @@ jobs:
             echo "Build disparado: $TAG ($RESUMO)" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          titulo="Versão nova do Firefox: publicar $TAG"
+          titulo="New Firefox version: publish $TAG"
           if gh issue list --repo "$repo" --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number' | grep -q .; then
             echo "Issue já aberta."; exit 0
           fi
-          gh issue create --repo "$repo" --title "$titulo" --body "$RESUMO.
+          gh issue create --repo "$repo" --title "$titulo" --body "Mozilla released a newer Firefox ($RESUMO), with security fixes. ColdFox should be rebuilt on it.
 
-          Para publicar: Actions → Build → Run workflow (main) com \`release_tag\` = \`$TAG\`.
-          Para isso acontecer sozinho, crie a variável do repositório \`AUTO_RELEASE\` = \`true\`
+          To publish: Actions → Build → Run workflow (main) with \`release_tag\` = \`$TAG\`.
+          To make this happen by itself, create the repository variable \`AUTO_RELEASE\` = \`true\`
           (Settings → Secrets and variables → Actions → Variables)."

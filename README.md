@@ -1,53 +1,66 @@
-<p align="center"><img src="branding/logo.png" width="128" alt="Logo do ColdFox"></p>
+<p align="center"><img src="branding/logo.png" width="128" alt="ColdFox logo"></p>
 
 # ColdFox
 
-Fork do Firefox focado em **leveza, desempenho e minimalismo, com segurança em primeiro lugar** —
-sem telemetria e sem serviços de big techs ligados por padrão.
+**ColdFox is a web browser.** It is the app you use to visit websites, like Chrome, Safari
+or Firefox. ColdFox is built from Firefox, but it is **cleaner, lighter and more private**:
+it does not send information about you to anyone, it blocks ads and trackers, and it does
+not use Google, Microsoft or other big tech companies unless you choose to.
 
-## Baixar
+Think of it like this: Firefox is a house that comes with lots of extra things plugged
+in — some useful, some that watch what you do. ColdFox is the same strong house, with the
+watching things unplugged and good locks already on the doors.
 
-| Sistema | Download direto (sempre a versão mais recente) |
+## Download
+
+Pick your computer or phone and click the link. You always get the newest version.
+
+| Device | Download |
 |---|---|
-| **Windows** 10/11, 64 bits | [**Instalador (.exe)**](https://github.com/vcastw/coldfox/releases/latest/download/coldfox-windows-x86_64-setup.exe) · [portátil (.zip)](https://github.com/vcastw/coldfox/releases/latest/download/coldfox-windows-x86_64.zip) |
-| **macOS**, Apple Silicon | [**Imagem de disco (.dmg)**](https://github.com/vcastw/coldfox/releases/latest/download/coldfox-macos-arm64.dmg) |
-| **Linux**, x86_64 | [**Pacote (.tar.xz)**](https://github.com/vcastw/coldfox/releases/latest/download/coldfox-linux-x86_64.tar.xz) ou o [instalador de um comando](#linux) |
-| **Android**, arm64 | [**APK**](https://github.com/vcastw/coldfox/releases/latest/download/coldfox-android-arm64-v8a.apk) |
+| **Windows** 10 or 11 (64-bit) | [**Installer (.exe)**](https://github.com/vcastw/coldfox/releases/latest/download/coldfox-windows-x86_64-setup.exe) · [portable version, no install (.zip)](https://github.com/vcastw/coldfox/releases/latest/download/coldfox-windows-x86_64.zip) |
+| **Mac** with an Apple chip (M1 or newer) | [**Disk image (.dmg)**](https://github.com/vcastw/coldfox/releases/latest/download/coldfox-macos-arm64.dmg) |
+| **Linux** (x86_64) | [**Package (.tar.xz)**](https://github.com/vcastw/coldfox/releases/latest/download/coldfox-linux-x86_64.tar.xz) or the [one-command installer](#linux) |
+| **Android** phone (arm64) | [**App (.apk)**](https://github.com/vcastw/coldfox/releases/latest/download/coldfox-android-arm64-v8a.apk) |
 
-Como instalar em cada sistema: [Instalar](#instalar). Todas as versões e os arquivos de
-conferência: [Releases](https://github.com/vcastw/coldfox/releases).
+Not sure which one? Most Windows PCs, Macs from 2021 or later and Android phones from the
+last few years are the ones above. Every version ever released is on the
+[Releases](https://github.com/vcastw/coldfox/releases) page.
 
-> **Estado do projeto:** inicial. As quatro plataformas compilam no CI; em Linux, macOS e
-> Windows o binário final é testado antes de ser publicado — veja [Plataformas](#plataformas).
+> **Project status:** early. It works and every version is tested automatically before it
+> is published (see [Platforms](#platforms)), but it is young. Expect small rough edges.
 
-## Plataformas
+## Install
 
-| Plataforma | Base | Pacote gerado | Estado |
-|---|---|---|---|
-| Linux x86_64 | Firefox ESR | `.tar.xz` | **Compilado e testado no CI** (prefs, políticas, extensões e rede no binário final) |
-| Windows x86_64 | Firefox ESR | `.zip` + instalador `.exe` | **Compilado e testado no CI** (prefs, políticas, extensões e rede no binário final) |
-| macOS (Apple Silicon) | Firefox ESR | `.dmg` | **Compilado e testado no CI** (prefs, políticas, extensões e rede no binário final) |
-| Android (arm64) | Firefox estável (não existe ESR para Android) | `.apk` | **Compilado no CI**; sem teste em aparelho |
+### Windows
 
-Em **qualquer desktop** dá para usar hoje a configuração do ColdFox sobre um Firefox já
-instalado — veja [Usar só a configuração](#usar-só-a-configuração-num-firefox-já-instalado).
+1. Download the **Installer (.exe)** and open it.
+2. Windows will show a blue box saying "Windows protected your PC". This happens because
+   the app is not signed with a paid certificate (see [Signing](#signing)). Click
+   **More info**, then **Run anyway**.
+3. Follow the installer. ColdFox appears in your Start menu.
 
-## Instalar
+No installation wanted? Download the **.zip**, unzip it, and open `coldfox.exe`.
 
-**Windows** — execute o instalador. No aviso do SmartScreen, clique em **Mais informações →
-Executar assim mesmo** (o instalador não é assinado). Sem instalar: extraia o `.zip` e abra
-`coldfox.exe`.
+### Mac
 
-**macOS** — abra o `.dmg` e arraste o ColdFox para Aplicativos. Antes da primeira abertura,
-no Terminal (o app não é notarizado pela Apple):
+1. Download the **.dmg** and open it.
+2. Drag **ColdFox** into the **Applications** folder.
+3. Before opening it the first time, open the **Terminal** app, paste this line and press
+   Enter (Apple blocks apps that are not registered with them, and this tells your Mac it
+   is OK):
 
-```bash
-xattr -dr com.apple.quarantine /Applications/ColdFox.app
-```
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/ColdFox.app
+   ```
 
-<a id="linux"></a>**Linux** — o instalador baixa a versão mais recente, confere o SHA-256,
-instala em `~/.local/opt/coldfox` (sem root) e cria o atalho no menu e o comando `coldfox`.
-Rodar de novo atualiza. Baixe, leia se quiser, e execute:
+4. Open ColdFox from Applications.
+
+### Linux
+
+<a id="linux"></a>The installer downloads the newest version, checks that the file is not
+broken, installs it in your home folder (no admin password needed), and adds ColdFox to
+your app menu and a `coldfox` command. Run it again any time to update. Download it (you
+can read it first if you like) and run it:
 
 ```bash
 curl -fLO https://raw.githubusercontent.com/vcastw/coldfox/main/scripts/install-linux.sh
@@ -57,301 +70,375 @@ curl -fLO https://raw.githubusercontent.com/vcastw/coldfox/main/scripts/install-
 bash install-linux.sh
 ```
 
-Manual: `tar -xf coldfox-linux-x86_64.tar.xz` e depois `./coldfox/coldfox`, em qualquer pasta.
+By hand: `tar -xf coldfox-linux-x86_64.tar.xz`, then run `./coldfox/coldfox` from any folder.
 
-**Android** — abra o `.apk` no aparelho e permita a instalação de fonte desconhecida. Os
-outros `.apk` do release são para aparelhos antigos de 32 bits (`armeabi-v7a`) e emuladores
-(`x86_64`). Versões novas instalam por cima: todo release é assinado com a mesma chave.
+### Android
 
-**Conferir o download** (recomendado): o release traz um `SHA256SUMS` e cada arquivo tem um
-atestado de que foi compilado pelo workflow deste repositório.
+1. Download the **.apk** on your phone and open it.
+2. Your phone will ask if it can install apps from this source. Say **yes** (allow).
+3. Tap **Install**.
+
+New versions install on top of the old one and keep your data. The other `.apk` files in
+each release are for very old 32-bit phones (`armeabi-v7a`) and emulators (`x86_64`).
+
+## Using ColdFox
+
+### The first time you open it
+
+- A **Getting started** page opens. In four steps you can bring your bookmarks and history
+  from another browser, make ColdFox your default browser, choose how strict the protection
+  is, and pick your search engine. You can skip it and do this later. (For now this page
+  is in Portuguese; an English version is planned.)
+- In the first few seconds online, ColdFox installs four helpers (extensions) from
+  Mozilla's official store: **uBlock Origin**, **Privacy Badger**, **Decentraleyes** and
+  **Bitwarden**. You can remove any of them (see [Built-in extensions](#built-in-extensions)).
+- ColdFox has its own profile. It does not touch your other browsers and does not copy
+  anything from them unless you ask.
+
+### Everyday use
+
+| I want to… | How |
+|---|---|
+| Search the web | Type in the box at the top or on the new tab page and press Enter. |
+| Use a different search engine just once | Type `@brave`, `@ddg` or `@startpage`, a space, and your search. |
+| Change my default search engine | Menu (☰) → **Settings** → **Search**. |
+| See my tabs | They are on the **left side**. Pinned tabs are the small squares at the top. |
+| Put tabs back on top, like old Firefox | Menu (☰) → **Settings** → **General** → **Browser layout** → **Horizontal tabs**. |
+| Browse without saving history | Menu (☰) → **New private window**. |
+| Save and fill passwords | Click the **Extensions** button (puzzle piece) in the toolbar, choose **Bitwarden**, and create a free account or log in. |
+| Bring bookmarks from another browser | Menu (☰) → **Bookmarks** → **Manage bookmarks** → **Import and Backup**. |
+| Go back to Firefox's normal look | Menu (☰) → **Add-ons and themes** → **Themes** → choose another theme. |
+| Fix a website that looks broken | Click the shield 🛡 next to the address and turn protection off **for that site only**. |
+
+### Search engines
+
+There are three, and none of them tracks you:
+
+| Search engine | What it is |
+|---|---|
+| **Startpage** (default) | Private searches with very relevant results (it asks Google for you, without telling Google who you are). |
+| **Brave Search** | Results from its own independent index. |
+| **DuckDuckGo** | A popular private search engine. |
+
+## Staying up to date
+
+ColdFox **does not update itself**. This is important: an old browser is the biggest
+security risk there is. To get new versions:
+
+1. On this GitHub page, click **Watch** → **Custom** → tick **Releases** → **Apply**.
+   GitHub will email you when a new version comes out.
+2. When it does, download it and install it over the old one (your data stays).
+
+Behind the scenes, a robot checks every day whether Mozilla released a new Firefox, so the
+project knows when to publish a new ColdFox.
+
+## How it works
+
+ColdFox is **not a copy of all of Firefox's code**. This repository only holds a small
+"recipe" — a list of changes — that is applied on top of Firefox's official source code
+before it is built. That keeps it small and easy to check (projects like LibreWolf and
+Mullvad Browser work the same way).
+
+The recipe changes four kinds of things:
+
+1. **Settings** — hundreds of switches, each with a note explaining why (`settings/coldfox.js`).
+2. **Rules** — which search engines exist, which extensions come installed, what is turned
+   off for good (`settings/policies.json`).
+3. **Look** — the name, logo, dark theme and pages (`branding/`, `ui/`).
+4. **Small code changes** — only when there is no other way (`patches/`).
+
+Then a computer at GitHub builds the app for every system, **tests the finished app** (all
+the settings, the extensions, and every internet connection it makes), and only then
+publishes it.
+
+## What is different from Firefox
+
+**It does not collect data about you**
+- No telemetry (usage reports), no studies, no crash reports, no ad tracking. These are
+  turned off **and locked**, so they cannot come back by accident.
+- The code that sends usage reports is not even built into the app.
+
+**No big tech by default**
+- Search with Startpage, Brave Search or DuckDuckGo. Google, Bing, Amazon, eBay,
+  Perplexity and Wikipedia are removed from the list.
+- No Google Safe Browsing, no Google video-DRM plugin, no Cisco video codec, no Cloudflare
+  DNS. Location (if a site asks and you allow it) uses BeaconDB instead of Google. If you
+  turn on encrypted DNS, it uses Quad9 (a Swiss non-profit that blocks malware sites).
+- No Firefox account or sync unless you turn it on.
+- Firefox's password and credit-card saving is off. **Bitwarden** takes its place.
+
+**Clean and simple**
+- The new tab shows only the logo and a search box. No news, weather, sponsored tiles,
+  pop-up offers, AI chatbot or Mozilla welcome screens.
+- A dark theme with soft ice-blue colors, tabs on the side, and a small dock of buttons at
+  the bottom of the sidebar (history, bookmarks).
+
+**Safer**
+- HTTPS-only (always uses the secure version of websites), strict tracking protection,
+  protection against "fingerprinting" (identifying you by your device), Global Privacy
+  Control ("do not sell my data" signal), no local IP leaks in video calls, and fake-looking
+  web addresses shown in their real form.
+- Extensions must be signed by Mozilla. Unlike some other forks, ColdFox **keeps** this and
+  Firefox's other safety walls.
+
+**Lighter**
+- Parts nobody needs are left out of the build (usage-report sender, crash reporter,
+  built-in updater, parental controls, Wi-Fi scanning, and on Windows two background
+  services).
+- Less running in the background, less memory used for the "back" button, and sleeping
+  tabs freed when memory runs low.
+
+Honest note about speed: settings cannot work miracles. ColdFox is faster mostly because it
+does less in the background and blocks ads and trackers before they load.
+
+## Built-in extensions
+
+Installed from Mozilla's official store the first time you go online, allowed in private
+windows too. All are marked **"Recommended"** by Mozilla (checked by Mozilla on every
+update). Remove any of them in Menu (☰) → **Add-ons and themes**.
+
+| Extension | What it does |
+|---|---|
+| [uBlock Origin](https://addons.mozilla.org/firefox/addon/ublock-origin/) | Blocks ads, trackers and dangerous websites. |
+| [Privacy Badger](https://addons.mozilla.org/firefox/addon/privacy-badger17/) (by EFF) | Learns which sites follow you around and blocks them; tells sites "do not sell my data". |
+| [Decentraleyes](https://addons.mozilla.org/firefox/addon/decentraleyes/) | Keeps common website building blocks on your computer, so big servers don't see every site you visit. |
+| [Bitwarden](https://addons.mozilla.org/firefox/addon/bitwarden-password-manager/) | Free, open-source password manager. Your passwords are locked with a key only you have. When it starts, it contacts Bitwarden's server even if you have no account. |
+
+On Android, uBlock Origin, Privacy Badger and Decentraleyes are installed the first time
+you open the app (see [Platform notes](#platform-notes)).
+
+## Connections it still makes (and why)
+
+"Zero connections" would be a lie, so here is the truth. We open ColdFox with a fresh
+profile, leave it alone for 2 minutes, and record every server it talks to. This runs
+automatically on every change (`tests/check-network.py`); the full list with reasons is in
+`tests/allowed-hosts.txt`.
+
+| Server | Why | How to stop it |
+|---|---|---|
+| `firefox.settings.services.mozilla.com` | Security lists: revoked certificates, dangerous extensions, trackers. **Download only.** | Pref `services.settings.server` (not recommended) |
+| `addons.mozilla.org`, `versioncheck-bg.addons.mozilla.org` | Install the built-in extensions and get their security updates | Remove the extension; pref `extensions.update.enabled` |
+| GitHub, jsDelivr, GitLab and others in the list | uBlock Origin's block lists | uBlock Origin's settings |
+| `www.eff.org` | Privacy Badger's data | Remove the extension |
+| `api.bitwarden.com` | Bitwarden loads its server settings when it starts, even without an account | Remove the extension or use your own server |
+
+In the same test, normal Firefox talked to 13 places, including three Google services, Cisco,
+a location service, studies, accounts, push notifications and captive-portal checks.
+
+## Good to know before you use it
+
+Every choice has a cost. Here is what you give up, and how to get it back:
+
+- **No Google Safe Browsing.** One less warning layer against fake and dangerous sites.
+  uBlock Origin's lists cover part of it, not all. To turn it back on: Settings → Privacy &
+  Security → **Block dangerous and deceptive content**, and restore the
+  `browser.safebrowsing.provider.google*` prefs.
+- **No automatic updates.** You must install each new ColdFox yourself (see
+  [Staying up to date](#staying-up-to-date)). If you will not do that, use
+  [only the settings](#use-only-the-settings-on-a-normal-firefox) on a normal Firefox instead.
+- **Firefox does not save passwords or cards.** Nothing to steal from the browser profile.
+  Use Bitwarden (built in) or another password manager. To bring Firefox's saving back,
+  remove `PasswordManagerEnabled`, `OfferToSaveLogins` and `AutofillCreditCardEnabled`
+  from `policies.json`.
+- **DRM is off.** Netflix, Spotify and similar sites will not play until you turn on
+  "Play DRM-controlled content" in Settings.
+- **No background push.** Website notifications only arrive while the site's tab is open
+  (`dom.push.connection.enabled`).
+- **No Cisco H.264 codec.** Video calls use VP8/VP9; a few old services need H.264
+  (`media.gmp-manager.updateEnabled`).
+- **Company networks that inspect secure traffic** cannot reach Mozilla's servers
+  (extension store, security lists) because ColdFox refuses fake certificates for them. If
+  you trust that network, set `security.cert_pinning.enforcement_level` to `1`.
+
+## Check your download (optional)
+
+Each release has a file called `SHA256SUMS` (fingerprints of every file) and a signed
+proof that the file was built by this project's GitHub robot, not by someone else.
 
 ```bash
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 
 ```bash
-gh attestation verify coldfox-<arquivo> -R vcastw/coldfox
+gh attestation verify coldfox-<file> -R vcastw/coldfox
 ```
 
-**No primeiro uso**
-- O ColdFox usa um perfil próprio: não mexe no Firefox instalado nem importa nada sozinho.
-  Para trazer favoritos: menu → Favoritos → Gerenciar favoritos → Importar e backup.
-- uBlock Origin, Privacy Badger, Decentraleyes e Bitwarden são baixados da loja da Mozilla nos
-  primeiros segundos com internet. Dá para remover qualquer um em Extensões.
-- São três buscadores: Startpage (padrão), Brave Search e DuckDuckGo; troque em
-  Configurações → Pesquisa ou digite `@startpage`, `@brave` ou `@ddg` na barra.
-- O ColdFox não guarda senhas nem cartões: o Bitwarden já vem instalado (crie uma conta ou
-  entre na sua); se preferir outro gerenciador, como o KeePassXC, remova-o em Extensões.
-- Alguns sites quebram com as proteções ligadas (vídeo com DRM, sites só em HTTP). Veja
-  [Decisões com custo](#decisões-com-custo--leia-antes-de-usar) para o que religar.
+## Questions
 
-**Atualizações** — não há atualizador automático. Assine os releases do repositório
-(**Watch → Custom → Releases**) e instale a versão nova por cima quando sair; ela traz as
-correções de segurança do Firefox. Todo dia o workflow **Versão nova do Firefox** confere
-se a Mozilla publicou uma versão mais nova que a do último release e, se sim, abre uma issue
-(ou, com a variável `AUTO_RELEASE=true` no repositório, já dispara o release).
+**Is it free?** Yes, and open source.
 
-## Como funciona
+**Is it made by Mozilla?** No. It is an independent project built on Firefox. It is not
+connected to or approved by Mozilla.
 
-O ColdFox não copia o código do Firefox para este repositório. Como LibreWolf e Mullvad Browser,
-ele é um conjunto pequeno e auditável de arquivos aplicado sobre o código-fonte oficial:
+**Will my websites work?** Almost all of them. If one looks broken, click the shield 🛡
+next to the address and turn protection off for that site.
 
-| Caminho | O que é |
+**Where are my passwords?** Firefox's own password saving is off. Open Bitwarden and make
+a free account, or use any password manager you like.
+
+**How do I uninstall it?** Like any app: Windows → Settings → Apps; Mac → drag it from
+Applications to the Trash; Linux → delete `~/.local/opt/coldfox`; Android → hold the icon →
+Uninstall.
+
+**I found a security problem.** Please do not open a public issue. See [SECURITY.md](SECURITY.md).
+
+---
+
+## For developers
+
+### Platforms
+
+| Platform | Based on | Package | Status |
+|---|---|---|---|
+| Linux x86_64 | Firefox ESR | `.tar.xz` | **Built and tested in CI** (prefs, policies, extensions and network on the final app) |
+| Windows x86_64 | Firefox ESR | `.zip` + `.exe` installer | **Built and tested in CI** (same tests) |
+| macOS (Apple Silicon) | Firefox ESR | `.dmg` | **Built and tested in CI** (same tests) |
+| Android (arm64) | Firefox stable (there is no ESR for Android) | `.apk` | **Built in CI**; not tested on a device |
+
+ESR is Firefox's "Extended Support Release": fewer feature changes, regular security fixes.
+
+### Repository layout
+
+| Path | What it is |
 |---|---|
-| `version`, `version-android` | Versão base do Firefox (`esr-latest` / `release-latest`, ou uma versão fixa) |
-| `mozconfig` | Opções de compilação de todas as plataformas |
-| `settings/coldfox.js` | Prefs padrão/travadas, cada uma com o motivo |
-| `settings/policies.json` | Políticas do desktop (buscador, extensões de fábrica, IA, mensagens) |
-| `branding/` | Nome e logo (`logo.png`, do canvas de design "Coldfox: Software"); ícones, wordmarks, janela "Sobre" e imagens do instalador são gerados dele por `tools/gen-branding.py`, com a paleta ColdFox |
-| `ui/` | Tema ColdFox, CSS da barra lateral e das páginas internas e a página Primeiros passos; copiados para o código-fonte por `scripts/prepare.sh` |
-| `patches/` | Alterações no código-fonte (último recurso) |
-| `scripts/` | Baixar fonte, preparar, compilar, empacotar |
-| `tests/` | Lint estático e teste de runtime num navegador real |
+| `version`, `version-android` | Firefox version to build (`esr-latest` / `release-latest`, or a fixed version) |
+| `mozconfig` | Build options for all platforms |
+| `settings/coldfox.js` | Default and locked prefs, each with the reason |
+| `settings/policies.json` | Desktop policies (search engines, built-in extensions, AI, messages) |
+| `branding/` | Name and logo (`logo.png`); icons, wordmarks, About window and installer images are generated from it by `tools/gen-branding.py` |
+| `ui/` | ColdFox theme, sidebar and in-content CSS, and the Getting started page; copied into the source by `scripts/prepare.sh` |
+| `patches/` | Source code changes (last resort) |
+| `scripts/` | Download source, prepare, build, package |
+| `tests/` | Static lint and runtime tests on a real browser |
 
-## O que muda em relação ao Firefox
+Code comments, commit messages and `CLAUDE.md` are in Brazilian Portuguese.
 
-**Sem coleta de dados**
-- Telemetria, Health Report, estudos (Normandy/Shield), relatórios de travamento e a
-  "atribuição de anúncios com privacidade": desligados e **travados** (não dá para religar pela interface).
-- Código de envio de telemetria e o crash reporter não são compilados.
-- Sem detecção de portal cativo, consulta de região, pré-conexões especulativas,
-  system add-ons empurrados fora do ciclo de release e conexão permanente com o serviço
-  de push da Mozilla.
+### Use only the settings on a normal Firefox
 
-**Sem big techs por padrão**
-- Três buscadores, todos sem rastreamento: Startpage (padrão; resultados do Google por
-  intermediário, sem repassar quem pesquisa), Brave Search (índice próprio) e DuckDuckGo. Google, Bing, Amazon,
-  eBay, Perplexity, MercadoLivre e Wikipédia removidos.
-- Gerenciador de senhas e preenchimento de cartões desligados (`PasswordManagerEnabled`,
-  `AutofillCreditCardEnabled`).
-- Google Safe Browsing desligado; DRM Widevine (Google) desligado e sem atualização pelo
-  servidor do Google; geolocalização via BeaconDB em vez do Google; o DNS criptografado (DoH) não é
-  ativado sozinho e, quando você o liga, usa o Quad9 (fundação suíça sem fins lucrativos,
-  que bloqueia domínios de malware) em vez da Cloudflare; o codec OpenH264 não é baixado da Cisco.
-- Conta Firefox/Sync desligada por padrão (reativável).
-
-**Minimalista**
-- Página inicial e nova aba só com a logo e a busca, como no canvas; sem atalhos, notícias,
-  clima, conteúdo patrocinado, promoções, onboarding da Mozilla,
-  recomendações ou IA embutida (chatbot, link preview, grupos de abas "inteligentes"); sem a
-  janela de Termos de Uso e coleta de dados da Mozilla na primeira abertura.
-- Interface compacta, sem barra de favoritos por padrão.
-- Visual do canvas de design "Coldfox: Software" (arquivos em `ui/`):
-  - abas na lateral, com as fixadas em blocos no topo e uma doca de botões no pé
-    (histórico, favoritos e configurações da barra);
-  - tema escuro ColdFox: base neutra #1A1A1A com os azuis de gelo da logo no foco, na aba
-    selecionada e nos realces; abas e campos com cantos de 10 px e a página num cartão com
-    cantos de 14 px. Embutido como os temas da Mozilla (`patches/0004`) e ligado uma vez, no
-    primeiro início do perfil; troque em Extensões e temas para voltar ao visual do Firefox
-    (a escolha é mantida);
-  - Configurações, Extensões e Downloads com a mesma paleta no modo escuro;
-  - página **Primeiros passos** na primeira abertura: importar favoritos e histórico, definir
-    como navegador padrão, nível de proteção e buscador (`patches/0005`).
-  As abas voltam para cima em Configurações → Geral → Layout de abas.
-**Segurança**
-- Modo somente-HTTPS, Proteção contra Rastreamento no modo rigoroso, proteção contra
-  fingerprinting, Global Privacy Control, WebRTC sem vazamento de IP local, punycode visível,
-  scripts em PDF desligados, TLS 0-RTT desligado.
-- Extensões de fábrica (abaixo), com a assinatura da Mozilla obrigatória.
-- Fixação de certificados no modo estrito: domínios da Mozilla recusam até CAs instaladas
-  manualmente, o que barra proxies que interceptam TLS.
-- Compilado com `--enable-hardening`. Diferente de outros forks, **mantemos** a assinatura
-  obrigatória de extensões e o sandbox RLBox das bibliotecas de terceiros.
-
-**Mais leve**
-- Fora da compilação: telemetria (inclusive o programa `pingsender`), crash reporter,
-  atualizador, controle parental e a varredura de redes Wi-Fi; no Windows, também o serviço de manutenção e o agente de
-  navegador padrão.
-- Desligados: pré-carregamento da nova aba, miniaturas de páginas, clima e "buscas em alta"
-  na barra de endereço, botão "Informar problema no site", ofertas do Relay/Lockwise e
-  mudanças de configuração remotas (Nimbus).
-- Memória: no máximo 2 páginas guardadas inteiras para o "voltar" instantâneo (o Firefox
-  guarda até 8) e abas inativas descarregadas quando a RAM acaba.
-
-**Desempenho** — sendo honesto: prefs não fazem milagre. O ganho vem de (1) menos serviços e
-conexões em segundo plano, (2) bloqueio de conteúdo por padrão e (3) build com LTO/PGO e sem
-símbolos de depuração. Não incluímos "tweaks" de rede ou cache sem efeito medido.
-
-## Extensões de fábrica
-
-Instaladas da loja da Mozilla na primeira execução, liberadas também na janela privativa.
-Todas são "Recomendadas" pela Mozilla (revisadas a cada versão) e você pode removê-las.
-
-| Extensão | O que faz |
-|---|---|
-| [uBlock Origin](https://addons.mozilla.org/firefox/addon/ublock-origin/) | Bloqueia anúncios, rastreadores e domínios de malware |
-| [Privacy Badger](https://addons.mozilla.org/firefox/addon/privacy-badger17/) (EFF) | Bloqueia rastreadores pelo comportamento e envia o sinal de "não venda meus dados" (GPC) |
-| [Decentraleyes](https://addons.mozilla.org/firefox/addon/decentraleyes/) | Serve bibliotecas comuns (jQuery, etc.) localmente, sem consultar CDNs de terceiros |
-| [Bitwarden](https://addons.mozilla.org/firefox/addon/bitwarden-password-manager/) | Gerenciador de senhas open-source com criptografia de ponta a ponta, no lugar do gerenciador do Firefox (desligado). Ao iniciar, busca a configuração do servidor do Bitwarden mesmo sem conta |
-
-No Android, uBlock Origin, Privacy Badger e Decentraleyes são instaladas na primeira abertura do app (veja [Notas por plataforma](#notas-por-plataforma)).
-
-## Conexões que continuam existindo (e por quê)
-
-Transparência em vez de promessa de "zero conexões". Medido abrindo o ColdFox com um perfil
-novo e deixando-o parado por 2 minutos (`tests/check-network.py`, que roda no CI; a lista
-completa e o motivo de cada host estão em `tests/allowed-hosts.txt`):
-
-| Destino | Motivo | Como desligar |
-|---|---|---|
-| `firefox.settings.services.mozilla.com` | Revogação de certificados (CRLite), bloqueio de extensões maliciosas, listas de rastreadores. **Download apenas; é segurança.** | `services.settings.server` |
-| `addons.mozilla.org`, `versioncheck-bg.addons.mozilla.org` | Instalar as extensões de fábrica e buscar atualizações de segurança delas | Remover a extensão; `extensions.update.enabled` |
-| GitHub, jsDelivr, GitLab e outros listados | Listas de filtros do uBlock Origin | Configurações do uBlock Origin |
-| `www.eff.org` | Dados do Privacy Badger | Remover a extensão |
-| `api.bitwarden.com` | Configuração do servidor do Bitwarden ao iniciar, mesmo sem conta | Remover a extensão ou usar um servidor próprio |
-
-Na mesma medição, o Firefox oficial contatou 13 destinos, entre eles três do Google
-(Safe Browsing, atualizador de plugins e `dl.google.com`), a Cisco (codec), serviço de
-localização, estudos (Normandy), contas, push e detecção de portal cativo.
-
-## Decisões com custo — leia antes de usar
-
-- **Safe Browsing desligado.** Atende ao "sem Google", mas remove uma camada de proteção contra
-  phishing/malware. As listas do uBlock Origin cobrem parte disso, não tudo. Para religar:
-  ative "Bloquear conteúdo perigoso e enganoso" e restaure as prefs `browser.safebrowsing.provider.google*`.
-- **Sem atualizador automático.** O atualizador da Mozilla é removido; você precisa instalar
-  cada novo release do ColdFox. Navegador desatualizado é o maior risco de segurança que existe —
-  enquanto o projeto não publicar releases a cada ESR, prefira usar só a configuração (abaixo).
-- **Sem o gerenciador de senhas e cartões do Firefox.** O navegador não guarda credenciais (nada para
-  roubar do perfil); o Bitwarden vem de fábrica no lugar dele, e o cofre fica com a conta
-  Bitwarden (ou um servidor próprio). A política trava a opção; para religar, remova `PasswordManagerEnabled`,
-  `OfferToSaveLogins` e `AutofillCreditCardEnabled` de `policies.json`.
-- **DRM desligado.** Netflix, Spotify etc. não tocam até reativar o DRM nas Configurações.
-- **Sem push em segundo plano.** Notificações de sites só chegam com a aba aberta
-  (`dom.push.connection.enabled`).
-- **Sem codec H.264 da Cisco.** Chamadas de vídeo usam VP8/VP9; alguns serviços antigos
-  exigem H.264 (`media.gmp-manager.updateEnabled`).
-- **Proxies corporativos que inspecionam TLS** não acessam domínios da Mozilla (loja de
-  extensões, listas de segurança) por causa do modo estrito de fixação de certificados.
-  Se você confia nesse proxy, mude `security.cert_pinning.enforcement_level` para `1`.
-
-## Usar só a configuração, num Firefox já instalado
-
-Forma mais rápida (e hoje a recomendada) de ter o comportamento do ColdFox no desktop,
-mantendo as atualizações de segurança oficiais da Mozilla:
+The quickest way to get ColdFox's behavior on desktop while keeping Mozilla's official
+automatic updates:
 
 ```bash
 scripts/apply-config.sh /usr/lib/firefox                      # Linux
 scripts/apply-config.sh /Applications/Firefox.app             # macOS
-scripts/apply-config.sh "/c/Program Files/Mozilla Firefox"    # Windows (Git Bash, como administrador)
+scripts/apply-config.sh "/c/Program Files/Mozilla Firefox"    # Windows (Git Bash, as administrator)
 ```
 
-Isso copia dois arquivos para a instalação: `browser/defaults/preferences/coldfox.js` e
-`distribution/policies.json`. Para desfazer, apague-os. Atualizações do Firefox podem removê-los.
+This copies two files into the Firefox install: `browser/defaults/preferences/coldfox.js`
+and `distribution/policies.json`. Delete them to undo. Firefox updates may remove them.
+You do not get the theme, logo or removed components this way.
 
-## Compilar
+### Build
 
-Cada plataforma desktop é compilada no próprio sistema; o Android compila em Linux ou macOS.
-Requisitos: ~40 GB de disco, 16 GB de RAM, Python 3, `curl`, `patch`, `make`
-(no Windows, tudo dentro do shell do [MozillaBuild](https://wiki.mozilla.org/MozillaBuild)).
+Each desktop platform is built on its own system; Android builds on Linux or macOS.
+Needs about 40 GB of disk, 16 GB of RAM, Python 3, `curl`, `patch` and `make` (on Windows,
+everything inside the [MozillaBuild](https://wiki.mozilla.org/MozillaBuild) shell).
 
 ```bash
-make fetch      # baixa o fonte do Firefox e confere o SHA-512
-make prepare    # aplica branding, prefs, políticas, patches e mozconfig
-make build      # mach bootstrap + build + empacotamento (1h a várias horas)
-make package    # recolhe os pacotes em dist/ com SHA-256
+make fetch      # download Firefox source and check its signature and SHA-512
+make prepare    # apply branding, prefs, policies, patches and mozconfig
+make build      # mach bootstrap + build + package (1 hour to several hours)
+make package    # collect packages in dist/ with SHA-256
 ```
 
-Para Android, acrescente `TARGET=android` a cada comando (`make TARGET=android fetch` ...).
+For Android, add `TARGET=android` to each command (`make TARGET=android fetch` …).
 
-Variáveis: `COLDFOX_FAST_BUILD=1` (sem LTO, menos RAM), `COLDFOX_PGO=1` (PGO),
-`COLDFOX_SKIP_BOOTSTRAP=1` (toolchain já instalada), `COLDFOX_ANDROID_ABI=aarch64|armv7|x86_64`.
+Variables: `COLDFOX_FAST_BUILD=1` (no LTO, less RAM), `COLDFOX_PGO=1` (PGO),
+`COLDFOX_SKIP_BOOTSTRAP=1` (toolchain already installed),
+`COLDFOX_ANDROID_ABI=aarch64|armv7|x86_64`.
 
-O workflow **Build** do GitHub Actions compila as quatro plataformas. Para publicar um
-release: crie uma tag `vX.Y` ou dispare o workflow com o campo `release_tag` preenchido.
-Os arquivos saem sem a versão no nome (`scripts/release-assets.sh`), para os links de
-[Baixar](#baixar) valerem em todo release; a versão do Firefox de cada um fica nas notas.
+The GitHub Actions **Build** workflow builds all four platforms. To publish a release,
+push a `vX.Y` tag or run the workflow with `release_tag` filled in. Files are published
+without the version in their name (`scripts/release-assets.sh`), so the
+[Download](#download) links work for every release; each file's Firefox version is in the
+release notes. Set the repository variable `AUTO_RELEASE=true` to let the daily
+**Versão nova do Firefox** workflow start a release by itself instead of opening an issue.
 
-### Notas por plataforma
+### Platform notes
 
-**Windows** — o instalador não é assinado: o SmartScreen vai avisar "aplicativo não reconhecido".
-Assinatura de código exige um certificado pago.
+**Windows** — the installer is not signed, so SmartScreen warns "unrecognized app".
 
-**macOS** — o app não é assinado nem notarizado pela Apple (exige conta de desenvolvedor paga).
-Na primeira execução: `xattr -dr com.apple.quarantine /Applications/ColdFox.app`.
+**macOS** — not signed or notarized by Apple; needs the `xattr` command from [Install](#mac).
 
-**Android** — é outro aplicativo (Fenix). Os ajustes ficam em `scripts/prepare-android.sh`
-e cada um falha a compilação se o código da Mozilla mudar, em vez de passar pela metade:
-- Telemetria (Glean), marketing (Adjust), relatórios de falha (Sentry) e Play Integrity
-  desligados na compilação; as chaves de telemetria e estudos vêm desligadas.
-- Extensões de fábrica instaladas da loja da Mozilla na primeira abertura, sem diálogo só
-  para as que o próprio app pediu (`android/DefaultAddons.kt`). Removida, não volta.
-- DuckDuckGo como buscador padrão, Safe Browsing do Google desligado, proteção contra
-  rastreamento rigorosa, HTTPS em todas as abas e GPC; sem atalhos patrocinados, Pocket,
-  Firefox Suggest e sugestões de busca; sem apresentação inicial nem Termos de Uso da Mozilla.
-- As prefs de `settings/coldfox.js` entram no GeckoView; `policies.json` não existe no Android.
-- Nome, ID (`io.github.coldfox`), ícone e wordmarks são do ColdFox. Ainda restam textos
-  "Firefox" em telas secundárias (sincronização, traduções) e nos ícones alternativos.
-- O APK de todo release é assinado com a chave do projeto; sem ela o release não sai
-  (veja [Assinatura](#assinatura)).
+**Android** — a different app (Fenix). Changes live in `scripts/prepare-android.sh`, and
+each one fails the build if Mozilla's code changes, instead of half-applying:
+- Telemetry (Glean), marketing (Adjust), crash reports (Sentry) and Play Integrity are
+  removed at build time; telemetry and studies switches start off.
+- Built-in extensions are installed from Mozilla's store on first launch, without a prompt
+  only for the ones the app itself asked for (`android/DefaultAddons.kt`). Once removed,
+  they do not come back.
+- DuckDuckGo as default search, Google Safe Browsing off, strict tracking protection, HTTPS
+  in all tabs and GPC; no sponsored shortcuts, Pocket, Firefox Suggest or search
+  suggestions; no Mozilla intro screens or Terms of Use.
+- Prefs from `settings/coldfox.js` go into GeckoView; `policies.json` does not exist on Android.
+- Name, ID (`io.github.coldfox`), icon and wordmarks are ColdFox's. Some "Firefox" text
+  remains on secondary screens (sync, translations) and alternative icons.
+- Every release APK is signed with the project key; without it there is no release
+  (see [Signing](#signing)).
 
-## Assinatura
+### Signing
 
-| Plataforma | Estado | O que falta |
+| Platform | Status | What is missing |
 |---|---|---|
-| Android | **Assinado com a chave do projeto.** O release é recusado sem a chave ou com chave de debug. | Só a configuração inicial, uma vez (abaixo). |
-| Windows | Sem assinatura: o SmartScreen avisa "aplicativo não reconhecido". | Um certificado de assinatura de código, emitido por uma autoridade certificadora. Para projeto de código aberto há o programa gratuito da [SignPath Foundation](https://signpath.org/) (depende de aprovação); os pagos custam a partir de algumas dezenas de dólares por ano. |
-| macOS | Sem assinatura nem notarização: exige o comando `xattr` de [Instalar](#instalar). | Conta do Apple Developer Program (US$ 99 por ano); não existe alternativa gratuita. |
-| Linux | Não se aplica (não há assinatura de sistema para `.tar.xz`). | — |
+| Android | **Signed with the project key.** A release without the key, or with a debug key, is refused. | Only the one-time setup below. |
+| Windows | Not signed: SmartScreen warns "unrecognized app". | A code-signing certificate. Open-source projects can apply to the free [SignPath Foundation](https://signpath.org/) program; paid ones start at a few dozen dollars a year. |
+| macOS | Not signed or notarized: needs the `xattr` command from [Install](#mac). | An Apple Developer Program account (US$ 99/year); there is no free option. |
+| Linux | Not applicable (`.tar.xz` has no system signing). | — |
 
-Em todas as plataformas, cada arquivo de release tem um atestado de procedência (Sigstore)
-que prova que ele saiu do workflow deste repositório — veja [Instalar](#instalar).
+On every platform, each release file has a provenance attestation (Sigstore) proving it
+came from this repository's workflow — see [Check your download](#check-your-download-optional).
 
-**Chave do Android (uma vez, por quem mantém o projeto)** — num computador com Java e o
-`gh` autenticado:
+**Android key (once, by the maintainer)** — on a computer with Java and a logged-in `gh`:
 
 ```bash
 tools/gerar-chave-android.sh
 ```
 
-Cria o keystore em `~/coldfox-chave-android` e cadastra os secrets `ANDROID_KEYSTORE_B64`,
-`ANDROID_KEYSTORE_PASSWORD` e `ANDROID_KEY_ALIAS` no ambiente `release` do repositório (sem
-o `gh`, mostra o que colar em Settings > Environments). **Guarde essa pasta em lugar seguro e
-fora do git:** quem tem a chave publica atualizações em nome do ColdFox, e quem a perde
-nunca mais atualiza o app já instalado. A impressão digital do certificado aparece no resumo
-do job `android-sign` de cada release.
+It creates the keystore in `~/coldfox-chave-android` and saves the secrets
+`ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_ALIAS` in the
+repository's `release` environment (without `gh`, it shows what to paste in Settings →
+Environments). **Keep that folder safe and out of git:** whoever has the key can publish
+updates as ColdFox, and whoever loses it can never update the installed app again. The
+certificate fingerprint appears in the `android-sign` job summary of each release.
 
-## Testes
+### Tests
 
 ```bash
-tests/lint.sh                                    # formato das prefs, JSON, actions fixadas, chave da Mozilla, shellcheck, release e instalador
-tests/check-runtime.py /caminho/do/coldfox      # sobe o navegador headless e confere cada pref e política
-tests/check-extensions.py /caminho/do/coldfox   # extensões de fábrica instaladas, ativas e assinadas
-tests/check-network.py /caminho/do/coldfox      # toda conexão em 2 min parado está em tests/allowed-hosts.txt
+tests/lint.sh                                   # pref format, JSON, pinned actions, Mozilla key, shellcheck, release and installer
+tests/check-runtime.py /path/to/coldfox         # starts the browser headless and checks every pref and policy
+tests/check-extensions.py /path/to/coldfox      # built-in extensions installed, enabled and signed
+tests/check-network.py /path/to/coldfox         # every connection in 2 idle minutes is in tests/allowed-hosts.txt
 ```
 
-O CI roda todos a cada push (sobre o Firefox ESR oficial com a configuração do ColdFox) e,
-toda semana, baixa o código-fonte mais recente (desktop e Android) para conferir que patches
-e ajustes ainda se aplicam. Controles de segurança e lacunas conhecidas: [SECURITY.md](SECURITY.md).
+CI runs all of them on every push (on official Firefox ESR with ColdFox's settings) and,
+every week, downloads the newest source (desktop and Android) to check that patches still
+apply. Security controls and known gaps: [SECURITY.md](SECURITY.md).
 
-## Estado e roadmap
+### Status and roadmap
 
-Feito e verificado:
-- [x] Todas as prefs e políticas aceitas pelo Firefox ESR 153.7.0 em execução (`tests/check-runtime.py`)
-- [x] `fetch` + `prepare` executados no desktop (ESR 153.7.0) e no Android (160.0.1)
-- [x] Todas as opções do `mozconfig` de desktop existem no código-fonte
-- [x] Toolchain de Linux instalada com `mach bootstrap`
-- [x] **Linux compilado** (64 min, sem LTO) e empacotado; no binário final, todas as prefs,
-  políticas e extensões de fábrica conferidas e só conexões permitidas
-- [x] Download do código-fonte recusa assinatura inválida ou de outra chave (testado)
-- [x] **As quatro plataformas compilam no GitHub Actions** (Linux, macOS, Windows, Android);
-  em Linux, macOS e Windows o binário é testado (prefs, extensões, rede) antes de publicar
-- [x] APK de release sempre assinado com a chave do projeto (sem ela o release não sai)
-- [x] Releases com links de download fixos, `SHA256SUMS` e atestado de procedência
+Done and verified:
+- [x] All prefs and policies accepted by a running Firefox ESR (`tests/check-runtime.py`)
+- [x] Desktop and Android source download and preparation
+- [x] **All four platforms build on GitHub Actions**; on Linux, macOS and Windows the
+  finished app is tested (prefs, extensions, network) before publishing
+- [x] Source download refuses an invalid signature or a different key (tested)
+- [x] Release APK always signed with the project key
+- [x] Releases with fixed download links, `SHA256SUMS` and provenance attestation
+- [x] Daily check for a new Firefox version (warning issue or automatic release)
 
-Pendente:
-- [ ] Android: debranding dos textos restantes (sincronização, traduções) e ícones alternativos;
-  teste em aparelho real
-- [ ] macOS: fundo da imagem de disco (`.dmg`) e ícone do volume ainda são os genéricos "unofficial"
-- [ ] Patch para remover Normandy e Health Report da compilação (hoje desligados por pref travada)
-- [ ] Assinatura de código no Windows e no macOS (dependem de certificado; veja [Assinatura](#assinatura))
-- [x] Conferência diária de versão nova do Firefox (issue de aviso ou release automático)
-- [ ] Aviso de atualização dentro do navegador
+To do:
+- [ ] Update notice inside the browser
+- [ ] Getting started page in English (today it is in Portuguese)
+- [ ] Android: remaining "Firefox" text and alternative icons; test on a real device;
+  same search engines and Bitwarden as desktop
+- [ ] macOS: disk image background and volume icon
+- [ ] Remove Normandy and Health Report from the build (today: off and locked by pref)
+- [ ] Code signing on Windows and macOS (see [Signing](#signing))
 - [ ] Linux arm64, macOS Intel, Flatpak/AppImage
-- [ ] Medições de desempenho e memória publicadas contra o Firefox padrão
+- [ ] Published speed and memory measurements against standard Firefox
 
-## Licença e marcas
+## License and trademarks
 
-Código sob a [Mozilla Public License 2.0](LICENSE). ColdFox é um projeto independente, **não
-afiliado nem endossado pela Mozilla**. "Firefox" e "Mozilla" são marcas da Mozilla Foundation.
+Code under the [Mozilla Public License 2.0](LICENSE). ColdFox is an independent project,
+**not affiliated with or endorsed by Mozilla**. "Firefox" and "Mozilla" are trademarks of
+the Mozilla Foundation.

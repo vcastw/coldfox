@@ -4,7 +4,10 @@ Fork do Firefox (ESR no desktop, estável no Android) focado em leveza, minimali
 segurança em primeiro lugar, sem telemetria nem serviços de big techs ligados por padrão.
 Este repositório não contém o código do Firefox: é uma camada (prefs, políticas, branding,
 patches, scripts) aplicada sobre o código-fonte oficial. Visão geral no `README.md`.
-Português do Brasil em código, comentários, documentação e commits.
+Português do Brasil em código, comentários, commits e neste arquivo. Tudo o que o visitante lê no
+GitHub (README.md, SECURITY.md, notas de release, issues automáticas, descrição do repositório) fica
+em inglês simples, que uma criança de 10 anos e um leigo entendam, dizendo como usar e como
+funciona, e sempre transparente: toda conexão, custo e lacuna aparece lá (pedido do usuário).
 
 ## Onde mexer (do mais barato ao mais caro)
 1. `settings/coldfox.js` — prefs; cada uma com o motivo no comentário. `locked` só para coleta de dados.
@@ -30,4 +33,4 @@ Controles, o que prova cada um e lacunas conhecidas: `SECURITY.md`.
 
 Nunca enfraquecer uma proteção para um erro sumir (ex.: afrouxar fixação de certificados,
 pular a assinatura GPG). Mudou um controle ou surgiu uma lacuna: atualizar `SECURITY.md`
-e o `README.md` no mesmo commit.
+e o `README.md` (em inglês) no mesmo commit.

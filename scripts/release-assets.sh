@@ -39,11 +39,12 @@ for f in $REQUIRED; do [ -f "$f" ] || die "falta $f"; done
 sha256sum coldfox-* > SHA256SUMS
 
 {
-  echo "Como instalar: [Baixar e usar]($REPO_URL#baixar)."
+  # Texto público em inglês simples, como o README.
+  echo "How to install and use it: [Download]($REPO_URL#download) and [Install]($REPO_URL#install)."
   echo
-  echo "| Arquivo | Base |"
+  echo "| File | Based on |"
   echo "|---|---|"
   printf '%s' "$versions"
   echo
-  echo "Conferir: \`sha256sum -c --ignore-missing SHA256SUMS\` e \`gh attestation verify <arquivo> -R vcastw/coldfox\`."
+  echo "Check your download (optional): \`sha256sum -c --ignore-missing SHA256SUMS\` and \`gh attestation verify <file> -R vcastw/coldfox\`."
 } > "$notes"

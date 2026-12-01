@@ -1,71 +1,80 @@
-# Segurança do ColdFox
+# ColdFox security
 
-## Reportar uma vulnerabilidade
+## Reporting a security problem
 
-**Não abra issue pública.** Use o relato privado do GitHub: aba **Security** →
-**Report a vulnerability**. Responderemos assim que possível.
+**Please do not open a public issue.** Use GitHub's private report: go to the
+**Security** tab → **Report a vulnerability**. We will answer as soon as we can.
 
-Falhas do próprio Firefox (motor, JavaScript, rede) devem ser reportadas à Mozilla em
-<https://www.mozilla.org/security/>; o ColdFox recebe a correção ao atualizar a base.
-Aqui cabem falhas do que o ColdFox muda: configuração, extensões de fábrica, scripts de
-build, CI e releases.
+Problems in Firefox itself (the page engine, JavaScript, networking) should go to Mozilla
+at <https://www.mozilla.org/security/>; ColdFox gets the fix when it updates its Firefox
+base. Report here anything ColdFox changes: settings, built-in extensions, build scripts,
+CI and releases.
 
-## Controles e o que prova cada um
+## What protects you, and how we know it works
 
-| Fronteira | Controle | Prova |
+Each row is one place where something could go wrong, what we do about it, and the test
+or check that proves it.
+
+| Where | What we do | How it is proven |
 |---|---|---|
-| Código-fonte do Firefox baixado | `SHA512SUMS` assinado pela chave de release da Mozilla, guardada em `keys/` com impressão digital fixada em `scripts/fetch.sh`; depois SHA-512 do tarball. Falha fechado. | Testado manualmente: `SHA512SUMS` adulterado e assinatura válida de outra chave são recusados. `tests/lint.sh` confere que `keys/` é a chave fixada. |
-| CI e releases | Actions fixadas por SHA; permissões mínimas (`contents: read`); só o job de release escreve. Assinatura do APK em job separado, sem código de terceiros, no ambiente `release`; release sem a chave do projeto ou com APK em chave de debug é recusado (`release-check` e a conferência com `apksigner verify`). Releases com atestado de procedência (Sigstore), publicados por tag `v*` ou por disparo manual com `release_tag` (nome validado, passado por variável de ambiente); o job de release baixa só os artefatos finais (`coldfox-*`), confere o `.sha256` de cada um antes de renomear (`scripts/release-assets.sh`) e publica o release só depois de enviar todos os arquivos. | `tests/lint.sh` recusa action sem SHA, entrada de disparo interpolada em `run:` e artefato não assinado que case com `coldfox-*`; `tests/lint.sh` também exige que o release dependa de `release-check`; `tests/test-release.sh` confere que pacote adulterado, sem `.sha256` ou release incompleto são recusados. Conferir um download: `gh attestation verify <arquivo> -R vcastw/coldfox`. |
-| Coleta de dados | Telemetria, estudos, relatórios de falha e atribuição de anúncios desligados e travados; código de envio de telemetria e crash reporter fora da compilação. | `tests/check-runtime.py` sobe o navegador e confere cada pref (e trava) e política. |
-| Conexões em segundo plano | Só hosts listados, com motivo, em `tests/allowed-hosts.txt`. | `tests/check-network.py` registra toda conexão de um perfil novo parado por 2 min e falha com host desconhecido. Roda no CI. |
-| Extensões de fábrica | uBlock Origin, Privacy Badger, Decentraleyes e Bitwarden (gerenciador de senhas, no lugar do do Firefox) da AMO, com assinatura da Mozilla obrigatória; usuário pode removê-las. | `tests/check-extensions.py` confere instaladas, ativas, assinadas e liberadas em janela privativa. |
-| Credenciais no perfil | Gerenciador de senhas e preenchimento de cartões desligados e travados por política: o perfil não guarda senhas nem cartões para um malware ou extensão ler. Os três buscadores (Startpage, Brave Search, DuckDuckGo) só por HTTPS. | `tests/lint.sh` recusa `policies.json` com senhas/cartões ligados, buscador padrão inexistente ou buscador sem HTTPS; `tests/check-runtime.py` confere no navegador que só os três buscadores aparecem e qual é o padrão. |
-| Página Primeiros passos | Página `chrome://` (privilegiada) sem conteúdo externo: CSP só `chrome:`, nenhuma entrada vinda da web; só muda prefs do navegador (proteção, buscador, navegador padrão) quando a pessoa clica. | `tests/lint.sh` confere que todo arquivo de `ui/` está registrado; `tests/check-runtime.py` confere no ColdFox compilado que a página existe e o tema está ativo. |
-| Fixação de certificados | Modo estrito (`security.cert_pinning.enforcement_level = 2`): domínios da Mozilla recusam até CAs instaladas manualmente. | `tests/check-runtime.py` (valor da pref). Comprovado na prática: um proxy que intercepta TLS não consegue se passar por `addons.mozilla.org`. |
-| Atraso nas correções de segurança | `.github/workflows/versao-nova.yml` confere todo dia a versão do Firefox do último release contra a da Mozilla e abre issue (ou dispara o release, com `AUTO_RELEASE=true`). | `tests/test-release.sh` cobre a comparação de versões e a próxima tag. |
-| Binários a menos | `pingsender` (envio de telemetria ao fechar) fora da compilação (`patches/0002`); `application.ini` com `Vendor=ColdFox` (`patches/0003`). | `scripts/package.sh` recusa o pacote Linux com `pingsender` ou outro Vendor (`tests/test-package.sh`). |
+| Downloading Firefox's source code | The checksum list (`SHA512SUMS`) must be signed by Mozilla's release key, kept in `keys/` with its fingerprint fixed in `scripts/fetch.sh`; then the file's SHA-512 must match. Anything wrong stops the build. | Tested by hand: a tampered `SHA512SUMS` and a valid signature from another key are both refused. `tests/lint.sh` checks that `keys/` holds the fixed key. |
+| CI and releases | GitHub Actions pinned to exact versions (SHA); minimum permissions (`contents: read`); only the release job can write. The Android APK is signed in a separate job with no third-party code, in the `release` environment; a release without the project key, or with a debug-signed APK, is refused (`release-check` and `apksigner verify`). Releases carry a provenance attestation (Sigstore) and are published by a `v*` tag or a manual run with `release_tag` (name validated, passed as an environment variable). The release job only downloads the final files (`coldfox-*`), checks each `.sha256` before renaming (`scripts/release-assets.sh`), and publishes only after all files are uploaded. | `tests/lint.sh` refuses unpinned actions, workflow inputs written directly into `run:`, unsigned files named `coldfox-*`, and a release that does not depend on `release-check`. `tests/test-release.sh` checks that a tampered package, a missing `.sha256` or an incomplete release is refused. To check a download: `gh attestation verify <file> -R vcastw/coldfox`. |
+| Data collection | Telemetry, studies, crash reports and ad attribution are off and locked; the telemetry sender and crash reporter are not built. | `tests/check-runtime.py` starts the browser and checks every pref (and lock) and policy. |
+| Background connections | Only servers listed, with a reason, in `tests/allowed-hosts.txt`. | `tests/check-network.py` records every connection of a fresh, idle profile for 2 minutes and fails on any unknown server. Runs in CI. |
+| Built-in extensions | uBlock Origin, Privacy Badger, Decentraleyes and Bitwarden (password manager, replacing Firefox's) from Mozilla's store (AMO), with Mozilla's signature required; the user can remove them. | `tests/check-extensions.py` checks they are installed, enabled, signed and allowed in private windows. |
+| Saved credentials | Firefox's password manager and card autofill are off and locked by policy: the profile keeps no passwords or cards for malware or an extension to read. The three search engines (Startpage, Brave Search, DuckDuckGo) only over HTTPS. | `tests/lint.sh` refuses a `policies.json` with passwords/cards on, a default search engine that does not exist, or one without HTTPS; `tests/check-runtime.py` checks in the browser that only the three search engines appear and which is the default. |
+| Getting started page | A privileged `chrome://` page with no outside content: its security policy (CSP) allows only `chrome:`, and nothing comes from the web; it only changes browser settings (protection, search engine, default browser) when the person clicks. | `tests/lint.sh` checks every file in `ui/` is registered; `tests/check-runtime.py` checks in the built ColdFox that the page exists and the theme is active. |
+| Certificate pinning | Strict mode (`security.cert_pinning.enforcement_level = 2`): Mozilla's servers refuse even certificates you installed by hand. | `tests/check-runtime.py` (pref value). Proven in practice: a proxy that intercepts HTTPS cannot pretend to be `addons.mozilla.org`. |
+| Late security fixes | `.github/workflows/versao-nova.yml` checks every day the Firefox version of the latest release against Mozilla's, and opens an issue (or starts the release, with `AUTO_RELEASE=true`). | `tests/test-release.sh` covers the version comparison and the next tag. |
+| Fewer programs shipped | `pingsender` (sends telemetry when closing) is not built (`patches/0002`); `application.ini` says `Vendor=ColdFox` (`patches/0003`). | `scripts/package.sh` refuses a Linux package with `pingsender` or another Vendor (`tests/test-package.sh`). |
 
-## Lacunas conhecidas
+## Known weak spots
 
-- **Sem atualizador automático.** O maior risco: o ColdFox só recebe correções de
-  segurança quando um release novo é publicado e instalado. O aviso diário de versão nova
-  encurta o atraso do lado do projeto, mas o usuário ainda precisa instalar por conta própria.
-  Com `AUTO_RELEASE=true`, um release sai sem revisão humana (os controles do código-fonte
-  e do CI continuam valendo).
-- **Google Safe Browsing desligado.** Menos proteção contra phishing e malware; as listas
-  do uBlock Origin cobrem só parte.
-- **Downloads da Mozilla dependem da Mozilla.** A chave em `keys/` é a raiz de confiança:
-  se a Mozilla trocá-la, a compilação para até alguém conferir a nova chave por outro canal.
-- **MozillaBuild (Windows) sem hash fixo.** O job do Windows baixa a versão "Latest" do
-  instalador sem conferir hash.
-- **Instalador do Linux (`scripts/install-linux.sh`).** O SHA-256 vem do mesmo release
-  que o pacote: pega download corrompido, não um release adulterado. Isso só o atestado
-  de procedência pega, e o script só o confere quando há o `gh` autenticado (avisa quando
-  não confere). O caminho de download do script não tem teste automático.
-- **Ambiente `release` sem regra de proteção.** O workflow já usa o ambiente; restringi-lo
-  (exigir aprovação; aceitar só `main` e tags `v*`) é configuração do repositório, em
-  Settings > Environments. O release por disparo manual roda a partir da `main`.
-- **Windows e macOS sem assinatura de código** (dependem de certificado pago ou de aprovação; README, Assinatura). O atestado de procedência cobre a origem, mas o sistema operacional não o confere.
-- **Chave do Android é um arquivo num secret.** Fica no ambiente `release`, que ainda não tem regra de proteção (abaixo): quem puder alterar um workflow na `main` consegue usá-la. A recusa de chave de debug só roda de verdade no CI, num release.
-- **Android:** os ajustes são edições no código do Fenix (`scripts/prepare-android.sh`) e
-  não há teste automático de runtime (rede, extensões) num aparelho ou emulador. As
-  extensões de fábrica são aprovadas sem diálogo só quando o app as pediu e o ID baixado
-  confere (`android/DefaultAddons.kt`).
-- **Senhas dependem do Bitwarden.** O cofre fica fora do perfil, na conta Bitwarden (ou num
-  servidor próprio); a extensão lê e preenche campos em todas as páginas, então uma versão
-  maliciosa publicada na AMO afetaria todos. Mitigações: só a AMO, assinatura obrigatória,
-  extensão "Recomendada" (revisada pela Mozilla a cada versão).
-- **Android ainda usa só o DuckDuckGo** e guarda senhas: os três buscadores, o Bitwarden e o fim de
-  senhas/cartões valem só no desktop por enquanto.
-- **Proxies corporativos que inspecionam TLS** não conseguem acessar domínios da Mozilla
-  (efeito do modo estrito de fixação). Contorno consciente: mudar a pref para `1`.
+We prefer to tell you than to hide them.
 
-## Antes de cada release (tag `v*`)
+- **No automatic updates.** The biggest risk: ColdFox only gets security fixes when a new
+  release is published and you install it. The daily new-version check shortens the delay
+  on the project side, but you still install it yourself. With `AUTO_RELEASE=true`, a
+  release goes out without a human reviewing it (the source and CI checks still apply).
+- **Google Safe Browsing is off.** Less protection against phishing and malware; uBlock
+  Origin's lists cover only part of it.
+- **Mozilla downloads depend on Mozilla.** The key in `keys/` is the root of trust: if
+  Mozilla changes it, the build stops until someone checks the new key another way.
+- **MozillaBuild (Windows) has no fixed checksum.** The Windows job downloads the
+  "Latest" installer without checking its hash.
+- **Linux installer (`scripts/install-linux.sh`).** The SHA-256 comes from the same
+  release as the package: it catches a broken download, not a tampered release. Only the
+  provenance attestation catches that, and the script only checks it when a logged-in `gh`
+  is available (it warns when it cannot). The script's download path has no automatic test.
+- **`release` environment has no protection rule.** The workflow already uses it;
+  restricting it (require approval; only `main` and `v*` tags) is a repository setting in
+  Settings → Environments. Manual releases run from `main`.
+- **Windows and macOS are not code-signed** (needs a paid certificate or approval; README,
+  Signing). The provenance attestation covers where the file came from, but the operating
+  system does not check it.
+- **The Android key is a file in a secret.** It lives in the `release` environment, which
+  has no protection rule yet: anyone who can change a workflow on `main` could use it. The
+  debug-key refusal only truly runs in CI, during a release.
+- **Android:** changes are edits to Fenix's code (`scripts/prepare-android.sh`) and there
+  is no automatic runtime test (network, extensions) on a device or emulator. Built-in
+  extensions are approved without a prompt only when the app asked for them and the
+  downloaded ID matches (`android/DefaultAddons.kt`).
+- **Passwords depend on Bitwarden.** Your vault lives outside the profile, in your
+  Bitwarden account (or your own server). The extension reads and fills fields on every
+  page, so a malicious version published on AMO would affect everyone. It also contacts
+  `api.bitwarden.com` when it starts, even without an account. Safeguards: AMO only,
+  signature required, "Recommended" extension (reviewed by Mozilla on every update).
+- **Android still uses only DuckDuckGo** and saves passwords: the three search engines,
+  Bitwarden and turning off password/card saving are desktop-only for now.
+- **Company networks that inspect HTTPS** cannot reach Mozilla's servers (side effect of
+  strict pinning). Conscious workaround: set the pref to `1`.
 
-1. `tests/lint.sh` sem erros.
-2. No binário de cada plataforma testável: `tests/check-runtime.py`,
-   `tests/check-extensions.py` e `tests/check-network.py`.
-3. Base do Firefox na versão mais recente com correções de segurança (`version`, `version-android`).
-4. Revisão com a skill `security-audit` do que mudou desde o último release
-   (`git diff <tag-anterior>`), com foco em `scripts/`, `.github/workflows/` e `settings/`.
-5. Depois de publicar: `gh attestation verify` em um arquivo de cada plataforma.
+## Before every release (`v*` tag)
+
+1. `tests/lint.sh` with no errors.
+2. On each testable platform's app: `tests/check-runtime.py`, `tests/check-extensions.py`
+   and `tests/check-network.py`.
+3. Firefox base on the newest version with security fixes (`version`, `version-android`).
+4. Review with the `security-audit` skill of what changed since the last release
+   (`git diff <previous-tag>`), focusing on `scripts/`, `.github/workflows/` and `settings/`.
+5. After publishing: `gh attestation verify` on one file per platform.
