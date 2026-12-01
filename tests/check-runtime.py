@@ -71,6 +71,9 @@ class Marionette:
                 if time.time() > deadline:
                     raise
                 time.sleep(0.5)
+        # Os scripts assíncronos esperam até 60 s (busca + tema); a leitura precisa esperar
+        # mais que isso, senão o erro real some atrás de um TimeoutError do socket.
+        self.sock.settimeout(150)
         self.buf = b""
         self.msg_id = 0
         self._recv()  # handshake
